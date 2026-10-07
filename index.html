@@ -1,1524 +1,276 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Andrey Kudryavtsev — Data Scientist und KI-Engineer. KI-Automatisierungen, Agenten und Dashboards, die in Produktion laufen.">
-<title>Andrey Kudryavtsev — Data Scientist · KI-Engineer</title>
-<link rel="icon" href="favicon.ico" type="image/x-icon">
-<link rel="icon" href="favicon-32x32.png" sizes="32x32">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Andrey Kudryavtsev – Sr. Data Scientist</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
-  /* ---------- Tokens ---------- */
-  :root {
-    --bg: #0A0A0A;
-    --surface: #0E0E0E;
-    --surface-2: #151515;
-    --line: #1C1C1C;
-    --line-soft: #2A2A2A;
-    --text: #EDEDED;
-    --text-2: #8A8A8A;
-    --text-3: #6A6A6A;
-    --accent: #9DA8E8;
-    --cyan: #46AACD;
-    --ok: #2EBD6B;
-    --ease: cubic-bezier(.32,.72,0,1);
-    --header-h: 58px;
-    font: 100%/1.5 system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    color-scheme: dark;
-  }
-
-  /* ---------- Reset & base ---------- */
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: auto; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 16px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    font-optical-sizing: auto;
-    overflow-x: hidden;
-  }
-  ::selection { background: rgba(120,140,255,.3); color: #fff; }
-  img { max-width: 100%; display: block; }
-  a { color: inherit; }
-  p { margin: 0 0 1em; }
-  ul { margin: 0; padding: 0; list-style: none; }
-
-  h1, h2, h3, h4 {
-    margin: 0;
-    font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-  h1 { font-size: clamp(29px, 5.6vw, 40px); line-height: 1.1; letter-spacing: -0.032em; }
-  h2 { font-size: 24px; letter-spacing: -0.02em; }
-  h3 { font-size: 17px; letter-spacing: -0.01em; }
-
-  .kicker {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
-
-  section { position: relative; }
-
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
-
-  /* ---------- Buttons ---------- */
-  .btn {
-    font: inherit;
-    cursor: pointer;
-    border-radius: 8px;
-    transition: background 200ms ease, border-color 200ms ease, transform 160ms var(--ease);
-  }
-  .btn:active { transform: scale(.97); }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    background: var(--text);
-    color: var(--bg);
-    border: 1px solid var(--text);
-    padding: 13px 22px;
-    font-weight: 600;
-    font-size: 15px;
-    text-decoration: none;
-  }
-  .btn-primary:hover { background: #fff; border-color: #fff; }
-
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255,255,255,.03);
-    color: var(--text);
-    border: 1px solid var(--line-soft);
-    padding: 13px 20px;
-    font-weight: 500;
-    font-size: 15px;
-    text-decoration: none;
-  }
-  .btn-ghost:hover { background: rgba(255,255,255,.07); border-color: #3A3A3A; }
-
-  .btn-small {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
-    background: rgba(255,255,255,.03);
-    border: 1px solid var(--line-soft);
-    padding: 8px 14px;
-  }
-  .btn-small:hover { background: rgba(255,255,255,.07); border-color: #3A3A3A; }
-
-  /* ---------- Ambient glow ---------- */
-  .glow { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-  .glow-el {
-    position: absolute;
-    will-change: transform;
-  }
-  .glow-a {
-    top: -12%; left: 50%;
-    width: min(86vw, 860px); height: min(80vh, 640px);
-    margin-left: calc(min(86vw, 860px) / -2);
-    background: radial-gradient(closest-side, rgba(120,140,255,.17), rgba(120,140,255,.05) 55%, transparent 72%);
-  }
-  .glow-b {
-    top: 32%; left: 12%;
-    width: min(74vw, 660px); height: min(66vh, 560px);
-    background: radial-gradient(closest-side, rgba(70,170,205,.09), transparent 70%);
-  }
-
-  /* ---------- Header ---------- */
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    background: rgba(10,10,10,.72);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
-    backdrop-filter: blur(12px) saturate(140%);
-    border-bottom: 1px solid rgba(255,255,255,.06);
-    transition: background 300ms ease;
-  }
-  header.scrolled { background: rgba(10,10,10,.88); }
-  .header-inner {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 13px clamp(20px, 5vw, 40px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .brand { display: flex; flex-direction: column; line-height: 1.25; text-decoration: none; }
-  .brand-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-  .brand-role { font-size: 12px; color: var(--text-3); }
-  nav.main { display: flex; align-items: center; gap: 4px; }
-  nav.main a {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-2);
-    text-decoration: none;
-    padding: 7px 12px;
-    border-radius: 7px;
-    transition: color 200ms ease, background 200ms ease;
-  }
-  nav.main a:hover { color: var(--text); background: rgba(255,255,255,.04); }
-
-  /* ---------- Hero ---------- */
-  .hero { padding: clamp(56px, 9vw, 112px) 0 clamp(40px, 7vw, 72px); }
-  .hero-inner { max-width: 780px; }
-  .hero .kicker { margin-bottom: 24px; }
-  .hero h1 { margin: 0 0 24px; }
-  .hero-sub {
-    font-size: clamp(16px, 2.2vw, 18px);
-    line-height: 1.55;
-    color: var(--text-2);
-    margin: 0 0 36px;
-    max-width: 56ch;
-    text-wrap: pretty;
-  }
-
-  /* ---------- Section scaffolding ---------- */
-  .section { padding: clamp(36px, 6vw, 64px) 0; }
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
-    border-top: 1px solid var(--line);
-    padding-top: 28px;
-  }
-  .section-head p { margin: 0; color: var(--text-2); font-size: 15px; }
-  .slim { max-width: 72ch; }
-  .mt-0 { margin-top: 0 !important; }
-
-  /* ---------- About ---------- */
-  .about-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: clamp(28px, 5vw, 64px);
-    align-items: start;
-  }
-  .about-text { color: var(--text-2); font-size: 16px; }
-  .about-text p:first-child { color: var(--text); }
-  .skills-title { font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); margin: 0 0 14px; }
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    font-size: 12px;
-    color: #C2C2C2;
-    background: rgba(255,255,255,.04);
-    border: 1px solid #262626;
-    border-radius: 7px;
-    padding: 5px 10px;
-  }
-
-  /* ---------- Build cards ---------- */
-  .build-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  .build-card {
-    background: var(--surface);
-    padding: 28px 24px;
-    transition: background 240ms var(--ease);
-  }
-  .build-card:hover { background: var(--surface-2); }
-  .build-num { font-size: 13px; color: var(--text-3); font-variant-numeric: tabular-nums; margin-bottom: 16px; }
-  .build-card h3 { margin: 0 0 10px; }
-  .build-card p { font-size: 15px; line-height: 1.55; color: var(--text-2); margin: 0; text-wrap: pretty; }
-
-  /* ---------- Demo cards ---------- */
-  .demo-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-  .demo-card {
-    background: var(--surface);
-    border: 1px solid #1E1E1E;
-    border-radius: 14px;
-    padding: clamp(20px, 3vw, 28px);
-  }
-  .demo-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 24px;
-  }
-  .demo-kicker { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 7px; }
-  .demo-title { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
-
-  /* segmented control */
-  .seg {
-    --seg-n: 4;
-    position: relative;
-    display: flex;
-    background: rgba(255,255,255,.035);
-    border: 1px solid #242424;
-    border-radius: 9px;
-    padding: 4px;
-    user-select: none;
-    touch-action: none;
-    cursor: grab;
-  }
-  .seg:active { cursor: grabbing; }
-  .seg button {
-    position: relative;
-    z-index: 1;
-    flex: 1;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-3);
-    background: transparent;
-    border: none;
-    padding: 8px 12px;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: color 220ms var(--ease);
-  }
-  .seg button[aria-selected="true"] { color: var(--text); }
-  .seg-thumb {
-    position: absolute;
-    top: 4px;
-    bottom: 4px;
-    left: 4px;
-    width: calc((100% - 8px) / var(--seg-n));
-    border-radius: 6px;
-    background: rgba(255,255,255,.09);
-    border: 1px solid rgba(255,255,255,.06);
-    pointer-events: none;
-    will-change: transform;
-  }
-
-  /* KPIs */
-  .kpis {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 12px;
-    margin-bottom: 28px;
-  }
-  .kpi {
-    border: 1px solid #202020;
-    border-radius: 10px;
-    padding: 16px 18px;
-    background: rgba(255,255,255,.022);
-  }
-  .kpi-label { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); margin-bottom: 9px; }
-  .kpi-value { font-size: 27px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-
-  /* bar chart */
-  .chart-label { font-size: 13px; color: var(--text-3); margin-bottom: 14px; }
-  .bars {
-    display: flex;
-    align-items: flex-end;
-    gap: clamp(8px, 2vw, 18px);
-    height: 140px;
-    padding: 0 2px;
-  }
-  .bar-col { flex: 1; height: 100%; display: flex; align-items: flex-end; }
-  .bar {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(180deg, #F4F4F4, #C6C6C6);
-    border-radius: 3px;
-    transform-origin: bottom;
-    will-change: transform;
-  }
-  .months {
-    display: flex;
-    gap: clamp(8px, 2vw, 18px);
-    padding: 9px 2px 0;
-  }
-  .months span { flex: 1; text-align: center; font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
-  .dash-hint {
-    font-size: 12px;
-    color: var(--text-3);
-    margin-top: 16px;
-    border-top: 1px solid #1A1A1A;
-    padding-top: 14px;
-  }
-
-  /* agent demo */
-  .agent { position: relative; overflow: hidden; padding-bottom: clamp(28px, 4vw, 40px); }
-  .steps { display: flex; flex-direction: column; max-width: 560px; }
-  .step { display: flex; gap: 14px; align-items: stretch; }
-  .step-rail { display: flex; flex-direction: column; align-items: center; }
-  .step-badge {
-    width: 28px; height: 28px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 600; flex-shrink: 0;
-    background: transparent; color: var(--text-3);
-    border: 1px solid var(--line-soft);
-    transition: all 380ms var(--ease);
-  }
-  .step-badge.done { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .step-badge.current { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .step-line { width: 2px; flex-grow: 1; min-height: 16px; margin: 4px 0; background: #1F1F1F; transition: background 380ms var(--ease); }
-  .step-line.done { background: rgba(237,237,237,.55); }
-  .step-box {
-    flex: 1;
-    border: 1px solid #1A1A1A;
-    background: var(--surface);
-    border-radius: 10px;
-    padding: 12px 16px;
-    margin-bottom: 10px;
-    transition: all 380ms var(--ease);
-  }
-  .step-box.current { border-color: #3A3A3A; background: rgba(255,255,255,.045); }
-  .step-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-  .step-detail { font-size: 13px; line-height: 1.45; color: var(--text-2); word-break: break-word; }
-  .step-detail.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #CBCBCB; }
-
-  .toast {
-    position: absolute;
-    right: clamp(20px, 3vw, 28px);
-    bottom: clamp(20px, 3vw, 28px);
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    background: #161616;
-    border: 1px solid #2E2E2E;
-    border-radius: 12px;
-    padding: 11px 15px 11px 12px;
-    max-width: calc(100% - 40px);
-    box-shadow: 0 12px 34px rgba(0,0,0,.5);
-    opacity: 0;
-    transform: translateY(140%);
-    transition: transform 560ms var(--ease), opacity 360ms ease;
-    pointer-events: none;
-  }
-  .toast.show { opacity: 1; transform: translateY(0); }
-  .toast-check {
-    width: 22px; height: 22px; border-radius: 50%;
-    background: var(--ok); color: #06140B;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 700; flex-shrink: 0;
-  }
-  .toast-text { display: flex; flex-direction: column; line-height: 1.3; }
-  .toast-msg { font-size: 13px; font-weight: 600; color: var(--text); }
-  .toast-val { font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
-
-  /* ---------- Projects ---------- */
-  .project-list { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .project {
-    background: var(--surface);
-    padding: 28px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    transition: background 240ms var(--ease);
-  }
-  .project:hover { background: var(--surface-2); }
-  .project h3 { font-size: 18px; }
-  .project-summary { font-size: 15px; line-height: 1.55; color: var(--text-2); margin: 0; max-width: 62ch; text-wrap: pretty; }
-  .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .project-detail-toggle {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--accent);
-    background: none;
-    border: none;
-    padding: 6px 0;
-    cursor: pointer;
-    transition: color 200ms ease;
-  }
-  .project-detail-toggle:hover { color: #B8C0F0; }
-  .project-detail-toggle .chevron {
-    display: inline-block;
-    transition: transform 380ms var(--ease);
-  }
-  .project-detail-toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
-  .detail-wrap {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 420ms var(--ease);
-  }
-  .detail-wrap.open { grid-template-rows: 1fr; }
-  .detail-inner { overflow: hidden; min-height: 0; }
-  .detail-list { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 4px; display: grid; gap: 12px; }
-  .detail-item { font-size: 14px; line-height: 1.5; color: var(--text-2); }
-  .detail-item strong { display: block; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); font-weight: 600; margin-bottom: 3px; }
-
-  /* ---------- Steps (how I work) ---------- */
-  .work-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 28px;
-    margin-top: 4px;
-  }
-  .work-step .step-num { font-size: 13px; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
-  .work-step h3 { font-size: 16px; margin-bottom: 8px; }
-  .work-step p { font-size: 14px; line-height: 1.55; color: var(--text-2); margin: 0; text-wrap: pretty; }
-
-  /* ---------- Contact ---------- */
-  .contact-block { border-top: 1px solid var(--line); padding-top: 40px; }
-  .contact-block h2 { margin-bottom: 10px; }
-  .contact-sub { color: var(--text-2); font-size: 16px; margin: 0 0 26px; max-width: 48ch; }
-  .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-
-  /* ---------- Footer ---------- */
-  footer { border-top: 1px solid #1A1A1A; }
-  .footer-inner {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 24px clamp(20px, 5vw, 40px);
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    color: var(--text-3);
-    font-size: 13px;
-  }
-  .footer-inner a { color: var(--text-3); text-decoration: none; border-bottom: 1px solid var(--line-soft); padding-bottom: 1px; transition: color 200ms ease; }
-  .footer-inner a:hover { color: var(--text); }
-
-  /* ---------- Reveal on scroll ---------- */
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 700ms var(--ease), transform 700ms var(--ease);
-  }
-  [data-reveal].is-visible { opacity: 1; transform: none; }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 760px) {
-    nav.main { display: none; }
-    .about-grid { grid-template-columns: 1fr; }
-  }
-
-  /* ---------- Accessibility ---------- */
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: .01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: .01ms !important;
-      scroll-behavior: auto !important;
-    }
-    [data-reveal] { opacity: 1 !important; transform: none !important; }
-    .glow-el { display: none; }
-  }
-  @media (prefers-reduced-transparency: reduce) {
-    header { background: rgba(10,10,10,.96); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  }
-  @media (prefers-contrast: more) {
-    :root {
-      --line: rgba(255,255,255,.4);
-      --line-soft: rgba(255,255,255,.55);
-      --text-2: #C9C9C9;
-      --text-3: #A0A0A0;
-    }
-  }
+:root{--bg:#0a1018;--panel:rgba(10,16,24,.78);--line:rgba(255,255,255,.14);--text:#e8eef5;--mute:#9fb0c3;--accent:#2fd4bd;
+--head:'Bricolage Grotesque',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body)}
+#globe{position:fixed;inset:0;z-index:-1}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw}
+.hero h1{font:800 clamp(3rem,10vw,7.5rem)/.95 var(--head);margin:0;letter-spacing:-.03em}
+.hero p{font:500 clamp(1.1rem,2.4vw,1.6rem)/1.4 var(--head);color:var(--mute);margin:1.2rem 0 2rem;max-width:34ch}
+.links{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{padding:.7rem 1.3rem;border:1px solid var(--accent);border-radius:999px;text-decoration:none;font-weight:500}
+.btn.main{background:var(--accent);color:#04201c}
+main{max-width:920px;margin:0 auto;padding:0 5vw 4rem}
+section{background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:2rem clamp(1.2rem,4vw,2.5rem);margin-bottom:1.5rem}
+h2{font:700 1.9rem/1.1 var(--head);margin:0 0 1.4rem}
+h3{font:700 1.2rem/1.3 var(--head);margin:0}
+.job{padding:1.2rem 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.when{color:var(--mute);font-size:.9rem;margin:.1rem 0 .6rem}
+ul{margin:0;padding-left:1.1rem}
+li{margin:.25rem 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
+.stat b{display:block;font:800 2.2rem/1 var(--head);color:var(--accent)}
+.stat span{color:var(--mute);font-size:.92rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem;font-size:.92rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+footer{text-align:center;color:var(--mute);padding:1rem 5vw 3rem;font-size:.9rem}
+.manifesto{position:relative;overflow:hidden;isolation:isolate;background:#06090f;border-block:1px solid var(--line);padding:6rem 0 1rem;margin-bottom:3rem}
+.manifesto .background-frame,.manifesto .background-image,.manifesto .bottom-gradient,.manifesto .text-background{position:absolute;inset:0;pointer-events:none}
+.background-frame{z-index:-4;background:#06090f}
+.background-image{z-index:-3;opacity:0;transition:opacity .6s ease}
+.background-image.default{opacity:1;background:radial-gradient(ellipse at 50% 40%,#12303a,transparent 62%)}
+.background-image.focus{background:radial-gradient(circle at 20% 45%,rgba(47,212,189,.4),transparent 55%)}
+.background-image.presence{background:radial-gradient(circle at 80% 45%,rgba(240,180,76,.32),transparent 55%)}
+.background-image.feel{background:radial-gradient(circle at 50% 75%,rgba(232,84,140,.36),transparent 55%)}
+.manifesto[data-active] .default{opacity:0}
+.manifesto[data-active=focus] .focus,.manifesto[data-active=presence] .presence,.manifesto[data-active=feel] .feel{opacity:1}
+.bottom-gradient{top:auto!important;height:30%;z-index:-2;background:linear-gradient(transparent,#06090f)}
+.text-background{z-index:-1}
+.text-item{position:absolute;font:500 .8rem var(--head);letter-spacing:.2em;color:rgba(255,255,255,.16);white-space:nowrap}
+.main-content{position:relative;padding:4rem 0}
+.text-row{position:relative;padding:.1em 6vw .6rem}
+.text-content{font:800 clamp(4rem,17vw,13rem)/.9 var(--head);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.5);transition:color .4s,opacity .4s}
+.cap{position:relative;z-index:2;pointer-events:none;max-width:36ch;margin:.5rem 0 0;color:var(--mute);max-height:0;opacity:0;overflow:hidden;transition:opacity .4s,max-height .4s}
+.text-row.on .text-content{color:var(--text)}
+.text-row.on .cap{opacity:1;max-height:5em}
+.manifesto[data-active] .text-row:not(.on) .text-content{opacity:.25}
+.interactive-area{position:absolute;inset:0;cursor:pointer;z-index:1}
+.text-row:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.type{padding:2rem 0 3rem;overflow:hidden}
+.type-line{width:max-content;white-space:nowrap;font:800 clamp(2rem,6vw,5rem)/1.05 var(--head);text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);will-change:transform}
+.type-line.even{margin-left:-60vw}
+@media (max-width:700px){.text-item{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.background-image,.text-content,.cap{transition:none}}
 </style>
 </head>
 <body>
+<div id="globe"></div>
 
-  <div class="glow" aria-hidden="true">
-    <div class="glow-el glow-a" id="glowA"></div>
-    <div class="glow-el glow-b" id="glowB"></div>
+<header class="hero">
+  <h1>Andrey<br>Kudryavtsev</h1>
+  <p>Sr. Data Scientist at Siemens. I build data platforms and AI that scale to hundreds of users.</p>
+  <div class="links">
+    <a class="btn main" href="mailto:andrey@kudryavtsev.dev">Get in touch</a>
+    <a class="btn" href="https://www.linkedin.com/in/andrey-a-kudryavtsev/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="#experience">Experience</a>
   </div>
+</header>
 
-  <div style="position: relative; z-index: 1;">
+<div class="manifesto" id="manifesto" aria-label="How I work">
+<div class="background-frame"></div>
+<div class="background-image default" id="default-bg"></div>
+<div class="background-image focus" id="focus-bg"></div>
+<div class="background-image presence" id="presence-bg"></div>
+<div class="background-image feel" id="feel-bg"></div>
+<div class="bottom-gradient"></div>
 
-  <header id="siteHeader">
-    <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Andrey Kudryavtsev">
-        <span class="brand-name">Andrey Kudryavtsev</span>
-        <span class="brand-role" data-i18n="navRole"></span>
-      </a>
-      <nav class="main" aria-label="Hauptnavigation">
-        <a href="#about" data-i18n="navAbout"></a>
-        <a href="#build" data-i18n="navBuild"></a>
-        <a href="#demos" data-i18n="navDemos"></a>
-        <a href="#projects" data-i18n="navProjects"></a>
-        <a href="#contact" data-i18n="navContact"></a>
-      </nav>
-      <button class="btn btn-small" id="langToggle" type="button" aria-label="Sprache wechseln"></button>
+<div class="text-background" aria-hidden="true">
+  <div class="text-item" style="top:5%;left:8%">BE</div>
+  <div class="text-item" style="top:5%;left:15%">PRESENT</div>
+  <div class="text-item" style="top:5%;left:28%">LISTEN</div>
+  <div class="text-item" style="top:5%;left:42%">DEEPLY</div>
+  <div class="text-item" style="top:5%;left:55%">OBSERVE</div>
+  <div class="text-item" style="top:5%;left:75%">&amp;</div>
+  <div class="text-item" style="top:5%;left:85%">FEEL</div>
+  <div class="text-item" style="top:10%;left:12%">MAKE</div>
+  <div class="text-item" style="top:10%;left:45%">BETTER</div>
+  <div class="text-item" style="top:10%;right:20%">DECISIONS</div>
+  <div class="text-item" style="top:15%;left:8%">THE</div>
+  <div class="text-item" style="top:15%;left:30%">CREATIVE</div>
+  <div class="text-item" style="top:15%;left:55%">PROCESS</div>
+  <div class="text-item" style="top:15%;right:20%">IS</div>
+  <div class="text-item" style="top:15%;right:5%">MYSTERIOUS</div>
+  <div class="text-item" style="top:25%;left:5%">S</div>
+  <div class="text-item" style="top:25%;left:10%">I</div>
+  <div class="text-item" style="top:25%;left:15%">M</div>
+  <div class="text-item" style="top:25%;left:20%">P</div>
+  <div class="text-item" style="top:25%;left:25%">L</div>
+  <div class="text-item" style="top:25%;left:30%">I</div>
+  <div class="text-item" style="top:25%;left:35%">C</div>
+  <div class="text-item" style="top:25%;left:40%">I</div>
+  <div class="text-item" style="top:25%;left:45%">T</div>
+  <div class="text-item" style="top:25%;left:50%">Y</div>
+  <div class="text-item" style="top:25%;right:5%">IS THE KEY</div>
+  <div class="text-item" style="top:35%;left:25%">FIND YOUR VOICE</div>
+  <div class="text-item" style="top:35%;left:65%">TRUST INTUITION</div>
+  <div class="text-item" style="top:50%;left:5%">EMBRACE SILENCE</div>
+  <div class="text-item" style="top:50%;right:5%">QUESTION EVERYTHING</div>
+  <div class="text-item" style="top:75%;left:20%">TRUTH</div>
+  <div class="text-item" style="top:75%;right:20%">WISDOM</div>
+  <div class="text-item" style="top:80%;left:10%">FOCUS</div>
+  <div class="text-item" style="top:80%;left:35%">ATTENTION</div>
+  <div class="text-item" style="top:80%;left:65%">AWARENESS</div>
+  <div class="text-item" style="top:80%;right:10%">PRESENCE</div>
+  <div class="text-item" style="top:85%;left:25%">SIMPLIFY</div>
+  <div class="text-item" style="top:85%;right:25%">REFINE</div>
+</div>
+<!-- 
+<div class="main-content">
+  <div class="sliced-container">
+    <div class="text-row" data-row-id="focus" tabindex="0">
+      <div class="text-content">FOCUS</div>
+      <p class="cap">Fewer metrics, the right ones. A dashboard should answer one question well.</p>
+      <div class="interactive-area"></div>
     </div>
-  </header>
-
-  <main id="top">
-
-    <section class="hero">
-      <div class="wrap">
-        <div class="hero-inner" data-reveal>
-          <div class="kicker" data-i18n="navRole"></div>
-          <h1 data-i18n="heroTitle"></h1>
-          <p class="hero-sub" data-i18n="heroSub"></p>
-          <a class="btn btn-primary" href="mailto:andrey@kudryavtsev.dev" data-i18n="heroCta"><span data-i18n="heroCta"></span><span style="font-weight:400">→</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about" style="scroll-margin-top: var(--header-h);">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <h2 data-i18n="aboutTitle"></h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-text" data-reveal>
-            <p data-i18n="aboutP1"></p>
-            <p data-i18n="aboutP2"></p>
-            <p data-i18n="aboutP3" class="mb-0"></p>
-          </div>
-          <div data-reveal>
-            <div class="skills-title" data-i18n="skillsTitle"></div>
-            <ul class="skills" id="skills"></ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="build" style="scroll-margin-top: var(--header-h);">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <h2 data-i18n="buildTitle"></h2>
-          <p data-i18n="buildIntro"></p>
-        </div>
-        <div class="build-grid">
-          <div class="build-card" data-reveal>
-            <div class="build-num">01</div>
-            <h3 data-i18n="build1T"></h3>
-            <p data-i18n="build1D"></p>
-          </div>
-          <div class="build-card" data-reveal style="transition-delay: 80ms;">
-            <div class="build-num">02</div>
-            <h3 data-i18n="build2T"></h3>
-            <p data-i18n="build2D"></p>
-          </div>
-          <div class="build-card" data-reveal style="transition-delay: 160ms;">
-            <div class="build-num">03</div>
-            <h3 data-i18n="build3T"></h3>
-            <p data-i18n="build3D"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="demos" style="scroll-margin-top: var(--header-h);">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <h2 data-i18n="demoTitle"></h2>
-          <p data-i18n="demoIntro"></p>
-        </div>
-
-        <div class="demo-grid">
-          <div class="demo-card" data-reveal id="dashCard">
-            <div class="demo-head">
-              <div>
-                <div class="demo-kicker" data-i18n="dashLabel"></div>
-                <div class="demo-title" data-i18n="dashTitle"></div>
-              </div>
-              <div class="seg" id="regionSeg" role="tablist" aria-label="Region">
-                <div class="seg-thumb" id="segThumb"></div>
-                <button role="tab" type="button" aria-selected="true"></button>
-                <button role="tab" type="button" aria-selected="false"></button>
-                <button role="tab" type="button" aria-selected="false"></button>
-                <button role="tab" type="button" aria-selected="false"></button>
-              </div>
-            </div>
-            <div class="kpis" id="kpis">
-              <div class="kpi"><div class="kpi-label" data-i18n="kpiRevenue"></div><div class="kpi-value" data-kpi="rev">€&nbsp;0</div></div>
-              <div class="kpi"><div class="kpi-label" data-i18n="kpiOrders"></div><div class="kpi-value" data-kpi="ord">0</div></div>
-              <div class="kpi"><div class="kpi-label" data-i18n="kpiMargin"></div><div class="kpi-value" data-kpi="mar">0,0 %</div></div>
-            </div>
-            <div class="chart-label" data-i18n="chartTitle"></div>
-            <div class="bars" id="bars" aria-hidden="true">
-              <div class="bar-col"><div class="bar"></div></div>
-              <div class="bar-col"><div class="bar"></div></div>
-              <div class="bar-col"><div class="bar"></div></div>
-              <div class="bar-col"><div class="bar"></div></div>
-              <div class="bar-col"><div class="bar"></div></div>
-              <div class="bar-col"><div class="bar"></div></div>
-            </div>
-            <div class="months" id="months"></div>
-            <div class="dash-hint" data-i18n="dashHint"></div>
-          </div>
-
-          <div class="demo-card agent" data-reveal id="agentCard">
-            <div class="demo-head">
-              <div>
-                <div class="demo-kicker" data-i18n="agentLabel"></div>
-                <div class="demo-title" data-i18n="agentTitle"></div>
-              </div>
-              <button class="btn btn-small" id="replayBtn" type="button"><span aria-hidden="true">↻&nbsp;</span><span data-i18n="agentReplay"></span></button>
-            </div>
-            <div class="steps" id="steps"></div>
-            <div class="toast" id="toast">
-              <div class="toast-check" aria-hidden="true">✓</div>
-              <div class="toast-text">
-                <span class="toast-msg" data-i18n="toastMsg"></span>
-                <span class="toast-val" data-i18n="toastVal"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="projects" style="scroll-margin-top: var(--header-h);">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <h2 data-i18n="proofTitle"></h2>
-          <p data-i18n="proofIntro"></p>
-        </div>
-        <div class="project-list" id="projectList"></div>
-      </div>
-    </section>
-
-    <section class="section" id="work" style="scroll-margin-top: var(--header-h);">
-      <div class="wrap">
-        <div data-reveal>
-          <h2 data-i18n="howTitle"></h2>
-        </div>
-        <div class="work-grid">
-          <div class="work-step" data-reveal>
-            <div class="step-num">01</div>
-            <h3 data-i18n="work1T"></h3>
-            <p data-i18n="work1D"></p>
-          </div>
-          <div class="work-step" data-reveal style="transition-delay: 80ms;">
-            <div class="step-num">02</div>
-            <h3 data-i18n="work2T"></h3>
-            <p data-i18n="work2D"></p>
-          </div>
-          <div class="work-step" data-reveal style="transition-delay: 160ms;">
-            <div class="step-num">03</div>
-            <h3 data-i18n="work3T"></h3>
-            <p data-i18n="work3D"></p>
-          </div>
-          <div class="work-step" data-reveal style="transition-delay: 240ms;">
-            <div class="step-num">04</div>
-            <h3 data-i18n="work4T"></h3>
-            <p data-i18n="work4D"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact" style="scroll-margin-top: var(--header-h);">
-      <div class="wrap">
-        <div class="contact-block" data-reveal>
-          <h2 data-i18n="contactTitle"></h2>
-          <p class="contact-sub" data-i18n="contactSub"></p>
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:andrey@kudryavtsev.dev">andrey@kudryavtsev.dev</a>
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/andrey-a-kudryavtsev" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="btn btn-ghost" href="https://github.com/ayk-404" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Andrey Kudryavtsev</span>
-      <a href="mailto:andrey@kudryavtsev.dev" data-i18n="footerImpressum"></a>
+    <div class="text-row" data-row-id="presence" tabindex="0">
+      <div class="text-content">PRESENCE</div>
+      <p class="cap">Sit with the people who use the data. The best requirements come from listening.</p>
+      <div class="interactive-area"></div>
     </div>
-  </footer>
-
+    <div class="text-row" data-row-id="feel" tabindex="0">
+      <div class="text-content">FEEL</div>
+      <p class="cap">Numbers need judgment. I question every forecast before I trust it.</p>
+      <div class="interactive-area"></div>
+    </div>
   </div>
+</div>
+-->
+<div class="type" id="kinetic-type" aria-hidden="true">
+  <div class="type-line odd">andrey kudryavtsev</div>
+  <div class="type-line even">Senior Data Scientist</div>
+  <div class="type-line odd">andrey creative kudryavtsev</div>
+  <div class="type-line even">andrey Data Scientist kudryavtsev</div>
+  <div class="type-line odd">andrey creative kudryavtsev</div>
+  <div class="type-line even">andrey kudryavtsev</div>
+</div>
+</div>
 
+<main>
+  <section>
+    <div class="stats">
+      <div class="stat"><b>300+</b><span>active users on the regional Snowflake/dbt/Power BI platform</span></div>
+      <div class="stat"><b>24h → real-time</b><span>data latency after the Snowflake pipeline redesign</span></div>
+      <div class="stat"><b>500+</b><span>stakeholders moved from SAC to Power BI</span></div>
+      <div class="stat"><b>40+ h</b><span>manual Excel work saved per month with a Keras model</span></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience at Siemens AG, Erlangen</h2>
+    <div class="job">
+      <h3>Sr. Data Scientist, BU Electrification &amp; Automation</h3>
+      <p class="when">11/2025 – today</p>
+      <ul>
+        <li>Steer the regional Snowflake/dbt/Power BI roadmap for SAP data.</li>
+        <li>Lead the regional AI strategy and align teams on data standards.</li>
+        <li>Define data governance and architecture policies to de-risk analytics scale.</li>
+        <li>Facilitate 33A processes: +20% productivity across teams.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>Data Developer, Financial Reporting &amp; Planning</h3>
+      <p class="when">05/2024 – 11/2025</p>
+      <ul>
+        <li>Orchestrated dbt/Snowflake solutions: 20% lower data latency.</li>
+        <li>Consulted on AI solutions: 14% faster forecast delivery.</li>
+        <li>Built data products and Power BI reports: 50% faster insights.</li>
+        <li>Led the proof of concept for an AI model for financial forecasting.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>Data Analyst, Finance IT</h3>
+      <p class="when">07/2023 – 05/2024</p>
+      <ul>
+        <li>Led the SAC-to-Power BI migration and cut license costs.</li>
+        <li>Set the Power BI reporting strategy with a focus on data quality.</li>
+        <li>Moved legacy Excel setups to SQL databases: 50% less manual work.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>IT Solution Expert, Finance IT</h3>
+      <p class="when">09/2020 – 07/2023</p>
+      <ul>
+        <li>Designed data loading processes for faster reporting.</li>
+        <li>Delivered Snowflake data marts and expanded ML training data.</li>
+        <li>Developed a Keras budget forecast model: +16% accuracy.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="two">
+      <div>
+        <h3>M.Sc. Data Analytics &amp; Management</h3>
+        <p class="when">Frankfurt School of Finance &amp; Management, 10/2024 – 07/2026, part-time alongside work. Grade so far: 1.5</p>
+      </div>
+      <div>
+        <h3>B.Sc. Information Business Technologies</h3>
+        <p class="when">Dual study with Siemens, 03/2021 – 02/2024, with IHK degree in software development. Final grade: 1.6</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <div class="tags">
+      <span>Python</span><span>Pandas</span><span>SQL</span><span>Snowflake</span><span>dbt</span><span>Power BI</span><span>ETL</span><span>Machine Learning</span><span>TensorFlow / Keras</span><span>DevOps</span><span>CI/CD</span><span>Data Mesh</span><span>Data Governance</span>
+    </div>
+    <p class="when" style="margin-top:1.2rem">Languages: Russian and German (native), English (C1), Spanish (B1). Outside work: art, running, hiking, bartending.</p>
+  </section>
+</main>
+
+<footer>Andrey Kudryavtsev · <a href="mailto:andrey@kudryavtsev.dev">andrey@kudryavtsev.dev</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.globe.min.js"></script>
 <script>
-(function () {
-  'use strict';
-
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ================= Content ================= */
-
-  var I18N = {
-    de: {
-      navRole: 'Data Scientist · KI-Engineer',
-      navAbout: 'Über mich',
-      navBuild: 'Was ich baue',
-      navDemos: 'Demos',
-      navProjects: 'Projekte',
-      navContact: 'Kontakt',
-      heroTitle: 'Ich baue KI-Automatisierungen, Agenten und Dashboards, die in Produktion laufen — nicht nur in der Präsentation.',
-      heroSub: 'Data Scientist, der KI-Agenten selbst produktiv betreibt und SAP-Daten in Produktion gebracht hat. Substanz statt Buzzword.',
-      heroCta: 'E-Mail schreiben',
-      aboutTitle: 'Über mich',
-      aboutP1: 'Mein Name ist Andrey — ich bin Data Scientist mit Leidenschaft dafür, Daten in nutzbare Erkenntnisse zu verwandeln. Starker Hintergrund in Machine Learning, statistischer Analyse und Datenvisualisierung.',
-      aboutP2: 'Mit einem Auge fürs Detail und Freude am kontinuierlichen Lernen löse ich komplexe Probleme und liefere datengetriebene Lösungen. Ich beherrsche Python, SQL und Visualisierungswerkzeuge wie Power BI oder Streamlit — und bringe KI-Agenten produktiv in echte Systeme.',
-      aboutP3: 'Mein Ziel: Daten nutzen, um Geschäftsentscheidungen zu treffen und Wert zu schaffen. In meiner Freizeit entdecke ich neue Technologien, laufe und zeichne.',
-      skillsTitle: 'Kernkompetenzen',
-      skills: [
-        'Machine Learning (Regression, Klassifikation, Clustering)',
-        'Statistische Modellierung & Hypothesentests',
-        'Datenvisualisierung (Python, Power BI)',
-        'Datenaufbereitung & -bereinigung',
-        'Python, SQL',
-        'KI-Agenten & Automatisierung'
-      ],
-      buildTitle: 'Was ich baue',
-      buildIntro: 'Ein Versprechen, drei Wege es einzulösen.',
-      build1T: 'Prozess-Automatisierung',
-      build1D: 'Wiederkehrende manuelle Abläufe ersetze ich durch robuste Pipelines. Daten fließen, Berichte entstehen von selbst, Fehlerquellen verschwinden.',
-      build2T: 'Produktive KI-Agenten',
-      build2D: 'Agenten, die Werkzeuge aufrufen, Entscheidungen treffen und Ergebnisse liefern — angebunden an echte Systeme, nicht im Demo-Modus.',
-      build3T: 'Kunden-Dashboards',
-      build3D: 'Dashboards, die Fachabteilungen selbst nutzen: klare KPIs, verlässliche Daten, keine Excel-Wüste.',
-      demoTitle: 'Der Beweis, der sich bewegt',
-      demoIntro: 'Zwei Funktionsstücke statt Behauptungen.',
-      dashLabel: 'Demo · Dashboard',
-      dashTitle: 'Vertriebs-Report',
-      dashHint: 'Region wählen — Kennzahlen und Diagramm aktualisieren sich live. Tipp: den Regler kannst du auch ziehen.',
-      kpiRevenue: 'Umsatz',
-      kpiOrders: 'Aufträge',
-      kpiMargin: 'Marge',
-      chartTitle: 'Umsatz nach Monat',
-      months: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun'],
-      regions: { Alle: 'Alle', Nord: 'Nord', 'Süd': 'Süd', West: 'West' },
-      agentLabel: 'Demo · KI-Agent',
-      agentTitle: 'Agenten-Ablauf',
-      agentReplay: 'Neu abspielen',
-      agent: [
-        { t: 'Eingabe', d: '„Wie viel Umsatz in Q2, Region Nord?“' },
-        { t: 'LLM · OpenRouter', d: 'Plant die Schritte, wählt das passende Werkzeug.' },
-        { t: 'Tool-Aufruf', d: 'query_sales(region="Nord", quartal="Q2")' },
-        { t: 'Ergebnis', d: '€ 248.500 — Antwort formuliert und zurückgegeben.' }
-      ],
-      toastMsg: 'Antwort gesendet',
-      toastVal: '€ 248.500 · Region Nord',
-      proofTitle: 'Projekte',
-      proofIntro: 'Echte Cases. Mit Ergebnis.',
-      projects: [
-        {
-          t: 'AI-Forecast-Tool',
-          s: 'Manuellen Forecast ersetzt. Prognosefehler von ~20 % MAPE auf ~9 % gesenkt.',
-          tags: ['Python', 'Snowflake', 'TensorFlow', 'LSTM', 'Power BI'],
-          details: [
-            { k: 'Im Detail', v: 'Ein KI-gestütztes Prognosetool auf Basis von Snowflake, Python (neuronales Netz) und Power BI automatisiert Geschäftsprognosen und ersetzt einen manuellen Forecast-Prozess.' },
-            { k: 'Technologien & Methoden', v: 'Python, Pandas, Scikit-learn, SQL, Snowflake, TensorFlow, TensorBoard, Keras.' },
-            { k: 'Herausforderung', v: 'Daten in die richtige Struktur überführen und deren Korrektheit sicherstellen.' },
-            { k: 'Ergebnis & Wirkung', v: 'Der neue MAPE-Wert lag bei ~9 % — gegenüber ~20 % vorher eine deutliche Verbesserung.' }
-          ]
-        },
-        {
-          t: 'Snowflake Data Mart + Power BI',
-          s: 'Self-Service-Analysen für Fachabteilungen — deutlich schneller statt Wartung auf Zuruf.',
-          tags: ['SQL', 'Snowflake', 'Power BI', 'DBT'],
-          details: [
-            { k: 'Im Detail', v: 'Ein Data Mart — ein fokussierter Teilausschnitt eines Data Warehouse — verbessert den Datenzugriff für Analysen. In Snowflake mit SQL aufgebaut und in Power BI integriert.' },
-            { k: 'Technologien & Methoden', v: 'SQL, Snowflake, DBT, ETL.' },
-            { k: 'Herausforderung', v: 'Das wachsende Data Warehouse bremste den Datenzugriff für Nicht-Techniker aus — gelöst durch einen Snowflake-Data-Mart mit gezieltem Abruf und intuitiven Power-BI-Visualisierungen.' },
-            { k: 'Ergebnis & Wirkung', v: 'Schnellere, genauere Analysen, höhere Nutzung und effizientere Entscheidungen im Unternehmen.' }
-          ]
-        },
-        {
-          t: 'Streamlit-Datenanalyse',
-          s: 'Interaktive Datenanalyse mit eigenem Web-Scraping als Datenquelle.',
-          tags: ['Python', 'Streamlit', 'BeautifulSoup'],
-          details: [
-            { k: 'Im Detail', v: 'Öffentliche Daten eines Restaurants, eine grundlegende Analyse — das Hauptziel: lernen, wie einfach Streamlit Datenvisualisierung macht.' },
-            { k: 'Technologien & Methoden', v: 'Streamlit, BeautifulSoup, Python.' },
-            { k: 'Herausforderung', v: 'Neues zu lernen ist immer eine Herausforderung — und zugleich die Lösung.' },
-            { k: 'Ergebnis & Wirkung', v: 'Ein aufschlussreiches Dashboard.' }
-          ]
-        }
-      ],
-      howTitle: 'Wie ich arbeite',
-      work1T: 'Verstehen',
-      work1D: 'Problem, Daten und Systeme erfassen — bevor eine Zeile Code entsteht.',
-      work2T: 'Bauen',
-      work2D: 'Eine funktionierende Lösung, iterativ und messbar.',
-      work3T: 'Integrieren',
-      work3D: 'In die bestehende Landschaft einbinden — produktiv, nicht im Notebook.',
-      work4T: 'Übergeben',
-      work4D: 'Dokumentiert und übergeben, damit das Team selbst weiterarbeiten kann.',
-      contactTitle: 'Kontakt',
-      contactSub: 'Direkt an mich — keine Zwischenstation.',
-      footerImpressum: 'Impressum'
-    },
-    en: {
-      navRole: 'Data Scientist · AI Engineer',
-      navAbout: 'About',
-      navBuild: 'What I build',
-      navDemos: 'Demos',
-      navProjects: 'Projects',
-      navContact: 'Contact',
-      heroTitle: 'I build AI automations, agents and dashboards that run in production — not just in the slide deck.',
-      heroSub: 'A data scientist who runs AI agents in production himself and brought SAP data into production. Substance over buzzwords.',
-      heroCta: 'Send an email',
-      aboutTitle: 'About me',
-      aboutP1: 'My name is Andrey — I am a Data Scientist with a passion for turning data into actionable insights. Strong background in machine learning, statistical analysis and data visualization.',
-      aboutP2: 'With an eye for detail and a commitment to continuous learning, I thrive on solving complex problems and delivering data-driven solutions. I am proficient in Python, SQL and visualization tools like Power BI or Streamlit — and I bring AI agents into production systems.',
-      aboutP3: 'My goal is to leverage data to drive business decisions and create value. In my free time I explore new technologies, go running and draw.',
-      skillsTitle: 'Key skills',
-      skills: [
-        'Machine Learning (Regression, Classification, Clustering)',
-        'Statistical Modeling & Hypothesis Testing',
-        'Data Visualization (Python, Power BI)',
-        'Data Preparation & Cleaning',
-        'Python, SQL',
-        'AI Agents & Automation'
-      ],
-      buildTitle: 'What I build',
-      buildIntro: 'One promise, three ways to deliver it.',
-      build1T: 'Process automation',
-      build1D: 'I replace recurring manual workflows with robust pipelines. Data flows, reports build themselves, error sources disappear.',
-      build2T: 'Production AI agents',
-      build2D: 'Agents that call tools, make decisions and return results — wired into real systems, not stuck in demo mode.',
-      build3T: 'Client dashboards',
-      build3D: 'Dashboards departments actually use themselves: clear KPIs, reliable data, no Excel wasteland.',
-      demoTitle: 'Proof that moves',
-      demoIntro: 'Two working pieces instead of claims.',
-      dashLabel: 'Demo · Dashboard',
-      dashTitle: 'Sales report',
-      dashHint: 'Pick a region — metrics and chart update live. Tip: you can drag the selector.',
-      kpiRevenue: 'Revenue',
-      kpiOrders: 'Orders',
-      kpiMargin: 'Margin',
-      chartTitle: 'Revenue by month',
-      months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-      regions: { Alle: 'All', Nord: 'North', 'Süd': 'South', West: 'West' },
-      agentLabel: 'Demo · AI agent',
-      agentTitle: 'Agent run',
-      agentReplay: 'Replay',
-      agent: [
-        { t: 'Input', d: '“How much revenue in Q2, North region?”' },
-        { t: 'LLM · OpenRouter', d: 'Plans the steps, picks the right tool.' },
-        { t: 'Tool call', d: 'query_sales(region="North", quarter="Q2")' },
-        { t: 'Result', d: '€ 248,500 — answer composed and returned.' }
-      ],
-      toastMsg: 'Answer sent',
-      toastVal: '€ 248,500 · North region',
-      proofTitle: 'Projects',
-      proofIntro: 'Real cases. With outcomes.',
-      projects: [
-        {
-          t: 'AI forecasting tool',
-          s: 'Replaced a manual forecast. Cut forecast error from ~20% MAPE to ~9%.',
-          tags: ['Python', 'Snowflake', 'TensorFlow', 'LSTM', 'Power BI'],
-          details: [
-            { k: 'In detail', v: 'An AI-powered forecasting tool built on Snowflake, Python (neural network) and Power BI automates business predictions and replaces a manual forecasting process.' },
-            { k: 'Technologies & methods', v: 'Python, Pandas, Scikit-learn, SQL, Snowflake, TensorFlow, TensorBoard, Keras.' },
-            { k: 'Challenge', v: 'Transforming the data into the right structure and making sure the data is correct.' },
-            { k: 'Result & impact', v: 'The new MAPE value was around 9% — a clear improvement over the previous ~20%.' }
-          ]
-        },
-        {
-          t: 'Snowflake data mart + Power BI',
-          s: 'Self-service analytics for departments — markedly faster instead of on-request maintenance.',
-          tags: ['SQL', 'Snowflake', 'Power BI', 'DBT'],
-          details: [
-            { k: 'In detail', v: 'A data mart — a focused subset of a data warehouse — improves data access for analysis. Built in Snowflake with SQL and integrated with Power BI.' },
-            { k: 'Technologies & methods', v: 'SQL, Snowflake, DBT, ETL.' },
-            { k: 'Challenge', v: 'The expanding data warehouse hindered data access for non-technical users — solved with a Snowflake data mart for targeted retrieval and intuitive Power BI visualizations.' },
-            { k: 'Result & impact', v: 'Faster, accurate insights, higher engagement and more efficient decision-making across the organization.' }
-          ]
-        },
-        {
-          t: 'Streamlit data analysis',
-          s: 'Interactive data analysis with my own web scraping as the data source.',
-          tags: ['Python', 'Streamlit', 'BeautifulSoup'],
-          details: [
-            { k: 'In detail', v: 'Public data of a restaurant, a basic analysis — the main goal was to learn how easy Streamlit makes data visualization.' },
-            { k: 'Technologies & methods', v: 'Streamlit, BeautifulSoup, Python.' },
-            { k: 'Challenge', v: 'Learning interesting stuff is always a challenge — and a solution.' },
-            { k: 'Result & impact', v: 'An insightful dashboard.' }
-          ]
-        }
-      ],
-      howTitle: 'How I work',
-      work1T: 'Understand',
-      work1D: 'Grasp the problem, data and systems — before a line of code.',
-      work2T: 'Build',
-      work2D: 'A working solution, iterative and measurable.',
-      work3T: 'Integrate',
-      work3D: 'Into the existing landscape — in production, not in a notebook.',
-      work4T: 'Hand over',
-      work4D: 'Documented and handed over so the team can carry on alone.',
-      contactTitle: 'Contact',
-      contactSub: 'Straight to me — no middleman.',
-      footerImpressum: 'Imprint'
-    }
-  };
-
-  var DATA = {
-    Alle: { rev: 1240000, ord: 3420, mar: 18.4, bars: [62, 75, 68, 82, 91, 88] },
-    Nord: { rev: 486000, ord: 1180, mar: 21.2, bars: [70, 64, 72, 80, 86, 92] },
-    'Süd': { rev: 402000, ord: 1090, mar: 16.8, bars: [55, 60, 58, 67, 74, 71] },
-    West: { rev: 352000, ord: 1150, mar: 17.1, bars: [48, 52, 61, 59, 66, 70] }
-  };
-  var ORDER = ['Alle', 'Nord', 'Süd', 'West'];
-  var N = ORDER.length;
-
-  /* ================= Spring engine =================
-     Interruptible, velocity-aware spring (Apple damping + response).
-     Retargeting continues from the live value/velocity — no jumps. */
-  function Spring(value, response, damping, onChange) {
-    this.x = value;
-    this.v = 0;
-    this.target = value;
-    this.response = response || 0.4;
-    this.damping = damping == null ? 1 : damping;
-    this.onChange = onChange;
-    this.running = false;
-    this.raf = 0;
-    this.t0 = 0;
-    this.delay = 0;
-    this.pending = null;
-    this.tick = this.tick.bind(this);
-  }
-  Spring.prototype.tick = function (now) {
-    if (now < this.t0 + this.delay) {
-      this.raf = requestAnimationFrame(this.tick);
-      return;
-    }
-    var dt = Math.min(0.05, (now - this.t0 - this.delay) / 1000);
-    var omega = 2 * Math.PI / this.response;
-    var k = omega * omega;
-    var c = 2 * this.damping * omega;
-    this.v += (k * (this.target - this.x) - c * this.v) * dt;
-    this.x += this.v * dt;
-    this.t0 = now;
-    if (this.onChange) this.onChange(this.x, this.v);
-    var settled = Math.abs(this.target - this.x) < 0.001 && Math.abs(this.v) < 0.001;
-    if (settled) {
-      this.x = this.target;
-      this.v = 0;
-      this.running = false;
-      this.onChange(this.x, this.v);
-    } else {
-      this.raf = requestAnimationFrame(this.tick);
-    }
-  };
-  Spring.prototype.setTarget = function (t, velocity) {
-    var self = this;
-    if (typeof velocity === 'number') this.v = velocity;
-    this.target = t;
-    this.t0 = performance.now();
-    if (!this.running) {
-      this.running = true;
-      this.raf = requestAnimationFrame(this.tick);
-    }
-  };
-  Spring.prototype.stop = function () {
-    if (this.running && this.raf) cancelAnimationFrame(this.raf);
-    this.running = false;
-  };
-
-  /* Rubber-band: progressive resistance past a boundary (Apple projection math). */
-  function rubberband(overshoot, dimension, constant) {
-    constant = constant || 0.55;
-    return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
-  }
-
-  /* ================= State ================= */
-
-  var state = {
-    lang: 'de',
-    region: -1,         // -1 forces the first setRegion() to animate in
-    agentStep: -1,
-    toast: false,
-    timerIds: []
-  };
-
-  /* ================= Refs ================= */
-
-  var els = {
-    header: document.getElementById('siteHeader'),
-    langToggle: document.getElementById('langToggle'),
-    skills: document.getElementById('skills'),
-    regionSeg: document.getElementById('regionSeg'),
-    segThumb: document.getElementById('segThumb'),
-    kpis: { rev: document.querySelector('[data-kpi="rev"]'), ord: document.querySelector('[data-kpi="ord"]'), mar: document.querySelector('[data-kpi="mar"]') },
-    bars: Array.prototype.slice.call(document.querySelectorAll('#bars .bar')),
-    months: document.getElementById('months'),
-    steps: document.getElementById('steps'),
-    toast: document.getElementById('toast'),
-    replayBtn: document.getElementById('replayBtn'),
-    projectList: document.getElementById('projectList')
-  };
-
-  /* ================= Language & render ================= */
-
-  function t(key) { return I18N[state.lang][key]; }
-
-  function applyText() {
-    var nodes = document.querySelectorAll('[data-i18n]');
-    for (var i = 0; i < nodes.length; i++) {
-      nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
-    }
-    document.documentElement.lang = state.lang;
-    els.langToggle.textContent = state.lang === 'de' ? 'EN' : 'DE';
-    els.langToggle.setAttribute('aria-label', state.lang === 'de' ? 'Switch to English' : 'Auf Deutsch wechseln');
-    var segBtns = els.regionSeg.querySelectorAll('button');
-    for (var j = 0; j < segBtns.length; j++) {
-      segBtns[j].textContent = t('regions')[ORDER[j]];
-    }
-  }
-
-  function renderSkills() {
-    els.skills.textContent = '';
-    t('skills').forEach(function (s) {
-      var li = document.createElement('li');
-      li.className = 'chip';
-      li.textContent = s;
-      els.skills.appendChild(li);
-    });
-  }
-
-  function renderMonths() {
-    els.months.textContent = '';
-    t('months').forEach(function (m) {
-      var span = document.createElement('span');
-      span.textContent = m;
-      els.months.appendChild(span);
-    });
-  }
-
-  function renderSteps() {
-    els.steps.textContent = '';
-    var steps = t('agent');
-    for (var i = 0; i < steps.length; i++) {
-      var row = document.createElement('div');
-      row.className = 'step';
-      row.setAttribute('data-step', i);
-      row.innerHTML =
-        '<div class="step-rail">' +
-          '<div class="step-badge">' + (i + 1) + '</div>' +
-          (i < steps.length - 1 ? '<div class="step-line"></div>' : '') +
-        '</div>' +
-        '<div class="step-box">' +
-          '<div class="step-title"></div>' +
-          '<div class="step-detail"></div>' +
-        '</div>';
-      row.querySelector('.step-title').textContent = steps[i].t;
-      var detail = row.querySelector('.step-detail');
-      detail.textContent = steps[i].d;
-      if (i === 2) detail.className += ' mono';
-      els.steps.appendChild(row);
-    }
-  }
-
-  function renderProjects() {
-    els.projectList.textContent = '';
-    t('projects').forEach(function (p, idx) {
-      var card = document.createElement('article');
-      card.className = 'project';
-      card.setAttribute('data-reveal', '');
-      var html =
-        '<h3></h3>' +
-        '<p class="project-summary"></p>' +
-        '<div class="project-tags"></div>' +
-        '<button class="project-detail-toggle" type="button" aria-expanded="false">' +
-          '<span class="chevron" aria-hidden="true">›</span><span class="toggle-label"></span>' +
-        '</button>' +
-        '<div class="detail-wrap"><div class="detail-inner"><div class="detail-list"></div></div></div>';
-      card.innerHTML = html;
-      card.querySelector('h3').textContent = p.t;
-      card.querySelector('.project-summary').textContent = p.s;
-      var tags = card.querySelector('.project-tags');
-      p.tags.forEach(function (tag) {
-        var s = document.createElement('span');
-        s.className = 'chip';
-        s.textContent = tag;
-        tags.appendChild(s);
-      });
-      card.querySelector('.toggle-label').textContent = state.lang === 'de' ? 'Details ansehen' : 'View details';
-      var detailList = card.querySelector('.detail-list');
-      p.details.forEach(function (d) {
-        var item = document.createElement('div');
-        item.className = 'detail-item';
-        item.innerHTML = '<strong></strong><span></span>';
-        item.querySelector('strong').textContent = d.k;
-        item.querySelector('span').textContent = d.v;
-        detailList.appendChild(item);
-      });
-      var toggle = card.querySelector('.project-detail-toggle');
-      var wrap = card.querySelector('.detail-wrap');
-      toggle.addEventListener('click', function () {
-        var open = wrap.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      els.projectList.appendChild(card);
-    });
-    observeReveal();
-  }
-
-  function renderAll() {
-    applyText();
-    renderSkills();
-    renderMonths();
-    renderSteps();
-    renderProjects();
-  }
-
-  /* ================= Dashboard: KPIs ================= */
-
-  var fmt = {
-    de: { rev: new Intl.NumberFormat('de-DE'), mar: new Intl.NumberFormat('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) },
-    en: { rev: new Intl.NumberFormat('en-US'), mar: new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }
-  };
-
-  var kpiSprings = {
-    rev: new Spring(0, 0.55, 1, function (v) { els.kpis.rev.textContent = '€ ' + fmt[state.lang].rev.format(Math.round(v)); }),
-    ord: new Spring(0, 0.55, 1, function (v) { els.kpis.ord.textContent = fmt[state.lang].rev.format(Math.round(v)); }),
-    mar: new Spring(0, 0.55, 1, function (v) { els.kpis.mar.textContent = fmt[state.lang].mar.format(v) + ' %'; })
-  };
-
-  var barSprings = [];
-  for (var bi = 0; bi < els.bars.length; bi++) {
-    (function (barEl) {
-      barSprings.push(new Spring(0, 0.45, 1, function (v) {
-        barEl.style.transform = 'scaleY(' + (Math.max(0, v) / 100) + ')';
-      }));
-    })(els.bars[bi]);
-  }
-
-  var pendingBarTimers = [];
-
-  function animateData(regionKey) {
-    var d = DATA[regionKey];
-    if (reduced) {
-      kpiSprings.rev.stop(); kpiSprings.ord.stop(); kpiSprings.mar.stop();
-      els.kpis.rev.textContent = '€ ' + fmt[state.lang].rev.format(d.rev);
-      els.kpis.ord.textContent = fmt[state.lang].rev.format(d.ord);
-      els.kpis.mar.textContent = fmt[state.lang].mar.format(d.mar) + ' %';
-      pendingBarTimers.forEach(clearTimeout);
-      pendingBarTimers = [];
-      for (var i = 0; i < d.bars.length; i++) {
-        barSprings[i].stop();
-        els.bars[i].style.transform = 'scaleY(' + (d.bars[i] / 100) + ')';
-      }
-      return;
-    }
-    kpiSprings.rev.setTarget(d.rev);
-    kpiSprings.ord.setTarget(d.ord);
-    kpiSprings.mar.setTarget(d.mar);
-    pendingBarTimers.forEach(clearTimeout);
-    pendingBarTimers = [];
-    for (var b = 0; b < d.bars.length; b++) {
-      (function (idx) {
-        pendingBarTimers.push(setTimeout(function () {
-          barSprings[idx].setTarget(d.bars[idx]);
-        }, idx * 55));
-      })(b);
-    }
-  }
-
-  /* ================= Dashboard: segmented selector ================= */
-
-  var segPos = 0; // float index, source of truth for the thumb
-  var segDrag = null;
-  var segHistory = [];
-
-  function segMetrics() {
-    var rect = els.regionSeg.getBoundingClientRect();
-    var segW = (rect.width - 8) / N;
-    return { segW: segW };
-  }
-
-  function segThumbTransform(pos, scale) {
-    var m = segMetrics();
-    return 'translateX(' + (pos * m.segW) + 'px)' + (scale && scale !== 1 ? ' scaleX(' + scale + ')' : '');
-  }
-
-  function rubberIndex(p) {
-    if (p < 0) return -rubberband(-p, 1);
-    if (p > N - 1) return (N - 1) + rubberband(p - (N - 1), 1);
-    return p;
-  }
-
-  function updateSegActive(idx) {
-    var btns = els.regionSeg.querySelectorAll('button');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].setAttribute('aria-selected', i === idx ? 'true' : 'false');
-    }
-  }
-
-  var thumbSpring = new Spring(0, 0.3, 0.8, function (v) {
-    segPos = v;
-    els.segThumb.style.transform = segThumbTransform(v, 1);
+try{
+  VANTA.GLOBE({
+    el:"#globe",mouseControls:true,touchControls:true,gyroControls:false,
+    minHeight:200.00,minWidth:200.00,scale:1.00,scaleMobile:1.00,
+    color:0xa28e,color2:0x2fd4bd,size:1.10,backgroundColor:0x0a1018
   });
+}catch(e){console.error("Vanta failed",e)}
 
-  function setRegion(index, velocity) {
-    index = Math.max(0, Math.min(N - 1, index));
-    if (reduced) {
-      thumbSpring.stop();
-      segPos = index;
-      els.segThumb.style.transform = segThumbTransform(index, 1);
-    } else {
-      thumbSpring.setTarget(index, velocity);
-    }
-    updateSegActive(index);
-    if (state.region !== index) {
-      state.region = index;
-      animateData(ORDER[index]);
-    }
+(function(){
+  var box=document.getElementById("manifesto"),rows=box.querySelectorAll(".text-row");
+  function set(row){
+    rows.forEach(function(r){r.classList.toggle("on",r===row)});
+    if(row){box.setAttribute("data-active",row.dataset.rowId)}else{box.removeAttribute("data-active")}
   }
+  rows.forEach(function(r){
+    r.addEventListener("pointerenter",function(){set(r)});
+    r.addEventListener("click",function(){set(r)});
+    r.addEventListener("focus",function(){set(r)});
+  });
+  box.addEventListener("pointerleave",function(){set(null)});
 
-  function onSegDown(e) {
-    if (e.button && e.button !== 0) return;
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    thumbSpring.stop();
-    segDrag = {
-      startX: e.clientX,
-      startPos: segPos,
-      moved: 0
-    };
-    segHistory.length = 0;
-    try { els.regionSeg.setPointerCapture(e.pointerId); } catch (err) {}
-    e.preventDefault();
-  }
-
-  function onSegMove(e) {
-    if (!segDrag) return;
-    var m = segMetrics();
-    var dx = (e.clientX - segDrag.startX) / m.segW;
-    segDrag.moved = Math.max(segDrag.moved, Math.abs(e.clientX - segDrag.startX));
-    var p = rubberIndex(segDrag.startPos + dx);
-    segPos = p;
-    /* hint in the direction of the gesture: slight stretch while moving */
-    var now = performance.now();
-    segHistory.push({ t: now, x: e.clientX });
-    while (segHistory.length && now - segHistory[0].t > 120) segHistory.shift();
-    var vel = 0;
-    if (segHistory.length >= 2) {
-      var a = segHistory[0], b = segHistory[segHistory.length - 1];
-      if (b.t - a.t > 0) vel = (b.x - a.x) / (b.t - a.t) * 1000 / m.segW;
-    }
-    var stretch = Math.max(1, Math.min(1.06, 1 + Math.abs(vel) * 0.004));
-    els.segThumb.style.transform = segThumbTransform(p, stretch);
-    updateSegActive(Math.max(0, Math.min(N - 1, Math.round(p))));
-    e.preventDefault();
-  }
-
-  function onSegUp(e) {
-    if (!segDrag) return;
-    var m = segMetrics();
-    var velocity = 0;
-    if (segHistory.length >= 2) {
-      var a = segHistory[0], b = segHistory[segHistory.length - 1];
-      if (b.t - a.t > 0) velocity = (b.x - a.x) / (b.t - a.t) * 1000 / m.segW;
-    }
-    var target = segPos;
-    if (!reduced) {
-      /* momentum projection — flick throws the thumb to its resting spot */
-      var proj = (velocity * 0.99) / (1 - 0.99) / 1000; /* ≈ velocity * 0.099 */
-      proj = Math.max(-1.5, Math.min(1.5, proj));
-      target = segPos + proj;
-    }
-    target = Math.max(0, Math.min(N - 1, Math.round(target)));
-    segDrag = null;
-    segHistory.length = 0;
-    setRegion(target, velocity);
-  }
-
-  /* ================= Agent demo ================= */
-
-  function setAgentStep(n) {
-    state.agentStep = n;
-    var rows = els.steps.querySelectorAll('.step');
-    for (var i = 0; i < rows.length; i++) {
-      var reached = i <= n;
-      var current = i === n && n < rows.length - 1;
-      var badge = rows[i].querySelector('.step-badge');
-      var line = rows[i].querySelector('.step-line');
-      var box = rows[i].querySelector('.step-box');
-      badge.classList.toggle('done', reached);
-      if (line) line.classList.toggle('done', i < n);
-      box.classList.toggle('current', current && reached);
-    }
-    els.toast.classList.toggle('show', n >= rows.length - 1 && !state.agentRunning);
-  }
-
-  function playAgent() {
-    state.timerIds.forEach(clearTimeout);
-    state.timerIds = [];
-    if (reduced) {
-      state.agentRunning = false;
-      setAgentStep(3);
-      els.toast.classList.add('show');
-      return;
-    }
-    state.agentRunning = true;
-    els.toast.classList.remove('show');
-    setAgentStep(-1);
-    var steps = t('agent');
-    for (var i = 0; i <= steps.length - 1; i++) {
-      state.timerIds.push(setTimeout(function (idx) {
-        if (idx === steps.length - 1) {
-          state.agentRunning = false;
-          setAgentStep(idx);
-        } else {
-          setAgentStep(idx);
-        }
-      }.bind(null, i), 280 + i * 720));
-    }
-  }
-
-  function onReplay() { playAgent(); }
-
-  /* ================= Reveal on scroll ================= */
-
-  var revealObs = null;
-
-  function observeReveal() {
-    var nodes = document.querySelectorAll('[data-reveal]:not(.is-visible)');
-    if (reduced) {
-      for (var i = 0; i < nodes.length; i++) nodes[i].classList.add('is-visible');
-      return;
-    }
-    if (!('IntersectionObserver' in window)) {
-      for (var j = 0; j < nodes.length; j++) nodes[j].classList.add('is-visible');
-      return;
-    }
-    if (!revealObs) {
-      revealObs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            revealObs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-    }
-    for (var k = 0; k < nodes.length; k++) revealObs.observe(nodes[k]);
-  }
-
-  /* ================= Scroll (interruptible spring) ================= */
-
-  var scrollSpring = null;
-
-  function springScrollTo(targetY) {
-    if (reduced) {
-      window.scrollTo({ top: targetY });
-      return;
-    }
-    if (!scrollSpring) {
-      scrollSpring = new Spring(window.scrollY, 0.55, 1, function (y) {
-        window.scrollTo(0, y);
-      });
-    }
-    scrollSpring.setTarget(targetY);
-  }
-
-  function cancelScrollSpring() {
-    if (scrollSpring) { scrollSpring.stop(); scrollSpring = null; }
-  }
-
-  function bindNav() {
-    var links = document.querySelectorAll('nav.main a, a[href^="#top"]');
-    Array.prototype.forEach.call(links, function (a) {
-      var href = a.getAttribute('href');
-      var targetEl = href && href !== '#top' ? document.querySelector(href) : document.querySelector('main');
-      if (!href || !targetEl) return;
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        var headerH = els.header.offsetHeight;
-        var top = targetEl.getBoundingClientRect().top + window.scrollY - headerH - 12;
-        springScrollTo(Math.max(0, top));
-      });
+  var lines=document.querySelectorAll("#kinetic-type .type-line");
+  lines.forEach(function(l){l.textContent=(l.textContent+" ").repeat(6)});
+  if(window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  function move(){
+    var top=document.getElementById("kinetic-type").getBoundingClientRect().top;
+    var s=(window.innerHeight-top)*0.35;
+    lines.forEach(function(l){
+      l.style.transform="translateX("+(l.classList.contains("odd")?-s:s)+"px)";
     });
-    window.addEventListener('wheel', cancelScrollSpring, { passive: true });
-    window.addEventListener('touchstart', cancelScrollSpring, { passive: true });
   }
-
-  function onScroll() {
-    els.header.classList.toggle('scrolled', window.scrollY > 8);
-  }
-
-  /* ================= Ambient glow parallax ================= */
-
-  function initGlow() {
-    var g1 = document.getElementById('glowA');
-    var g2 = document.getElementById('glowB');
-    if (reduced) return;
-    var mx = 0, my = 0, cx = 0, cy = 0;
-    window.addEventListener('pointermove', function (e) {
-      mx = e.clientX / (window.innerWidth || 1) - 0.5;
-      my = e.clientY / (window.innerHeight || 1) - 0.5;
-    }, { passive: true });
-    var loop = function (now) {
-      var t = now / 1000;
-      var d1x = Math.sin(t * 0.16) * 120 + Math.cos(t * 0.10) * 60;
-      var d1y = Math.cos(t * 0.13) * 90 + Math.sin(t * 0.08) * 48;
-      cx += (mx * 240 - cx) * 0.05;
-      cy += (my * 200 - cy) * 0.05;
-      if (g1) g1.style.transform = 'translate3d(' + (d1x + cx) + 'px,' + (d1y + cy) + 'px,0)';
-      var d2x = Math.cos(t * 0.11) * -140 + Math.sin(t * 0.07) * 70;
-      var d2y = Math.sin(t * 0.12) * 100 + Math.cos(t * 0.06) * 40;
-      if (g2) g2.style.transform = 'translate3d(' + (d2x - cx * 0.5) + 'px,' + (d2y - cy * 0.5) + 'px,0)';
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
-
-  /* ================= Init ================= */
-
-  function init() {
-    els.langToggle.addEventListener('click', function () {
-      state.lang = state.lang === 'de' ? 'en' : 'de';
-      renderAll();
-      /* re-render data labels with current numbers */
-      els.kpis.rev.textContent = '€ ' + fmt[state.lang].rev.format(Math.round(kpiSprings.rev.x));
-      els.kpis.ord.textContent = fmt[state.lang].rev.format(Math.round(kpiSprings.ord.x));
-      els.kpis.mar.textContent = fmt[state.lang].mar.format(kpiSprings.mar.x) + ' %';
-    });
-
-    /* segmented selector */
-    els.regionSeg.addEventListener('pointerdown', onSegDown);
-    els.regionSeg.addEventListener('pointermove', onSegMove);
-    els.regionSeg.addEventListener('pointerup', onSegUp);
-    els.regionSeg.addEventListener('pointercancel', onSegUp);
-    var segBtns = els.regionSeg.querySelectorAll('button');
-    for (var i = 0; i < segBtns.length; i++) {
-      (function (idx) {
-        segBtns[idx].addEventListener('click', function (e) {
-          if (segDrag) return; /* pointer drag already handled it */
-          setRegion(idx);
-        });
-      })(i);
-    }
-
-    els.replayBtn.addEventListener('click', onReplay);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    renderAll();
-    initGlow();
-    bindNav();
-
-    /* start with the dashboard settled at the first region */
-    setRegion(0);
-    if (reduced) setAgentStep(3);
-    else playAgent();
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  window.addEventListener("scroll",move,{passive:true});
+  move();
 })();
 </script>
 </body>
