@@ -1,277 +1,236 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Andrey Kudryavtsev – Sr. Data Scientist</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
-<style>
-:root{--bg:#0a1018;--panel:rgba(10,16,24,.78);--line:rgba(255,255,255,.14);--text:#e8eef5;--mute:#9fb0c3;--accent:#2fd4bd;
---head:'Bricolage Grotesque',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body)}
-#globe{position:fixed;inset:0;z-index:-1}
-a{color:var(--accent)}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw}
-.hero h1{font:800 clamp(3rem,10vw,7.5rem)/.95 var(--head);margin:0;letter-spacing:-.03em}
-.hero p{font:500 clamp(1.1rem,2.4vw,1.6rem)/1.4 var(--head);color:var(--mute);margin:1.2rem 0 2rem;max-width:34ch}
-.links{display:flex;flex-wrap:wrap;gap:.8rem}
-.btn{padding:.7rem 1.3rem;border:1px solid var(--accent);border-radius:999px;text-decoration:none;font-weight:500}
-.btn.main{background:var(--accent);color:#04201c}
-main{max-width:920px;margin:0 auto;padding:0 5vw 4rem}
-section{background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:2rem clamp(1.2rem,4vw,2.5rem);margin-bottom:1.5rem}
-h2{font:700 1.9rem/1.1 var(--head);margin:0 0 1.4rem}
-h3{font:700 1.2rem/1.3 var(--head);margin:0}
-.job{padding:1.2rem 0;border-top:1px solid var(--line)}
-.job:first-of-type{border-top:0;padding-top:0}
-.when{color:var(--mute);font-size:.9rem;margin:.1rem 0 .6rem}
-ul{margin:0;padding-left:1.1rem}
-li{margin:.25rem 0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
-.stat b{display:block;font:800 2.2rem/1 var(--head);color:var(--accent)}
-.stat span{color:var(--mute);font-size:.92rem}
-.tags{display:flex;flex-wrap:wrap;gap:.5rem}
-.tags span{border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem;font-size:.92rem}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
-footer{text-align:center;color:var(--mute);padding:1rem 5vw 3rem;font-size:.9rem}
-.manifesto{position:relative;overflow:hidden;isolation:isolate;background:#06090f;border-block:1px solid var(--line);padding:6rem 0 1rem;margin-bottom:3rem}
-.manifesto .background-frame,.manifesto .background-image,.manifesto .bottom-gradient,.manifesto .text-background{position:absolute;inset:0;pointer-events:none}
-.background-frame{z-index:-4;background:#06090f}
-.background-image{z-index:-3;opacity:0;transition:opacity .6s ease}
-.background-image.default{opacity:1;background:radial-gradient(ellipse at 50% 40%,#12303a,transparent 62%)}
-.background-image.focus{background:radial-gradient(circle at 20% 45%,rgba(47,212,189,.4),transparent 55%)}
-.background-image.presence{background:radial-gradient(circle at 80% 45%,rgba(240,180,76,.32),transparent 55%)}
-.background-image.feel{background:radial-gradient(circle at 50% 75%,rgba(232,84,140,.36),transparent 55%)}
-.manifesto[data-active] .default{opacity:0}
-.manifesto[data-active=focus] .focus,.manifesto[data-active=presence] .presence,.manifesto[data-active=feel] .feel{opacity:1}
-.bottom-gradient{top:auto!important;height:30%;z-index:-2;background:linear-gradient(transparent,#06090f)}
-.text-background{z-index:-1}
-.text-item{position:absolute;font:500 .8rem var(--head);letter-spacing:.2em;color:rgba(255,255,255,.16);white-space:nowrap}
-.main-content{position:relative;padding:4rem 0}
-.text-row{position:relative;padding:.1em 6vw .6rem}
-.text-content{font:800 clamp(4rem,17vw,13rem)/.9 var(--head);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.5);transition:color .4s,opacity .4s}
-.cap{position:relative;z-index:2;pointer-events:none;max-width:36ch;margin:.5rem 0 0;color:var(--mute);max-height:0;opacity:0;overflow:hidden;transition:opacity .4s,max-height .4s}
-.text-row.on .text-content{color:var(--text)}
-.text-row.on .cap{opacity:1;max-height:5em}
-.manifesto[data-active] .text-row:not(.on) .text-content{opacity:.25}
-.interactive-area{position:absolute;inset:0;cursor:pointer;z-index:1}
-.text-row:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
-.type{padding:2rem 0 3rem;overflow:hidden}
-.type-line{width:max-content;white-space:nowrap;font:800 clamp(2rem,6vw,5rem)/1.05 var(--head);text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);will-change:transform}
-.type-line.even{margin-left:-60vw}
-@media (max-width:700px){.text-item{display:none}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.background-image,.text-content,.cap{transition:none}}
-</style>
+<title>KI-Beratung für den Mittelstand | Andrey Kudryavtsev</title>
+<meta name="description" content="Ich digitalisiere Abläufe in Handwerk und Mittelstand, von der Anfrage bis zur Rechnung. Mit KI, die in Ihre Systeme passt.">
+<meta property="og:title" content="Weniger Büroarbeit, mehr Zeit fürs Geschäft">
+<meta property="og:description" content="Ich digitalisiere Abläufe in Handwerk und Mittelstand, von der Anfrage bis zur Rechnung. Mit KI, die in Ihre Systeme passt.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kudryavtsev.dev/">
+<meta property="og:image" content="https://kudryavtsev.dev/assets/og.png">
+<link rel="canonical" href="https://kudryavtsev.dev/">
+<meta name="theme-color" content="#f8f6f0">
+<link rel="icon" href="favicon.ico">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>/* Neu laden startet immer oben */if('scrollRestoration' in history)history.scrollRestoration='manual';(function(n){if(n&&n.type==='reload'&&location.hash)history.replaceState(null,'',location.pathname+location.search)})(performance.getEntriesByType('navigation')[0]);document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Andrey Kudryavtsev", "url": "https://kudryavtsev.dev/", "email": "hallo@kudryavtsev.dev", "areaServed": "DE", "description": "Ich digitalisiere Abläufe in Handwerk und Mittelstand, von der Anfrage bis zur Rechnung. Mit KI, die in Ihre Systeme passt.", "founder": {"@type": "Person", "name": "Andrey Kudryavtsev", "sameAs": "https://www.linkedin.com/in/andrey-a-kudryavtsev/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Muss ich meine Software wechseln?", "acceptedAnswer": {"@type": "Answer", "text": "In der Regel nicht. Ich baue auf dem auf, was schon da ist, zum Beispiel Lexware oder sevDesk. Wenn ein Wechsel doch sinnvoll ist, sage ich Ihnen warum."}}, {"@type": "Question", "name": "Was kostet das?", "acceptedAnswer": {"@type": "Answer", "text": "Das Erstgespräch kostet nichts. Danach bekommen Sie einen Festpreis, bevor Sie sich entscheiden."}}, {"@type": "Question", "name": "Wie lange dauert ein Projekt?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt vom Ablauf ab, den wir angehen. Nach dem Erstgespräch nenne ich Ihnen einen konkreten Zeitplan. Sinnvoll ist, mit einem einzigen Ablauf anzufangen."}}, {"@type": "Question", "name": "Was passiert mit meinen Daten?", "acceptedAnswer": {"@type": "Answer", "text": "Ihre Lösung läuft auf Servern in Deutschland, und wir schließen einen Vertrag zur Auftragsverarbeitung. Welche Daten eine KI überhaupt sehen darf, legen wir vorher gemeinsam fest."}}, {"@type": "Question", "name": "Gibt es Fördermittel?", "acceptedAnswer": {"@type": "Answer", "text": "Für Beratung gibt es öffentliche Programme. Zusagen kann ich Ihnen keine Förderung, darüber entscheidet immer die Förderstelle. Sprechen Sie mich im Erstgespräch darauf an, bevor Sie etwas unterschreiben."}}]}]</script>
 </head>
 <body>
-<div id="globe"></div>
-
-<header class="hero">
-  <h1>Andrey<br>Kudryavtsev</h1>
-  <p>Sr. Data Scientist at Siemens. I build data platforms and AI that scale to hundreds of users.</p>
-  <div class="links">
-    <a class="btn main" href="mailto:andrey@kudryavtsev.dev">Get in touch</a>
-    <a class="btn" href="https://www.linkedin.com/in/andrey-a-kudryavtsev/" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="#experience">Experience</a>
-  </div>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <a class="name" href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>Andrey Kudryavtsev</a>
+  <nav aria-label="Hauptnavigation">
+    <a href="#analyse">Analyse</a>
+    <a href="#umsetzung">Umsetzung</a>
+    <a href="#beispiel">Beispiel</a>
+    <a href="#ueber-mich">Über mich</a>
+  </nav>
+  <a class="btn small" href="mailto:hallo@kudryavtsev.dev?subject=Erstgespr%C3%A4ch">Erstgespräch<span class="wide">&nbsp;buchen</span></a>
 </header>
 
-<div class="manifesto" id="manifesto" aria-label="How I work">
-<div class="background-frame"></div>
-<div class="background-image default" id="default-bg"></div>
-<div class="background-image focus" id="focus-bg"></div>
-<div class="background-image presence" id="presence-bg"></div>
-<div class="background-image feel" id="feel-bg"></div>
-<div class="bottom-gradient"></div>
+<main id="inhalt">
+<!-- Hero: Zettelchaos, Zauberhut, fertiges Angebot (assets/main.js, Abschnitt 1) -->
+<section class="hero" id="start">
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="wrap big"><div class="hero-grid nodes mid">
+    <div class="hero-copy">
+      <h1><span class="less">Weniger<br>Büroarbeit,</span> <span class="more">mehr Zeit<br>fürs Geschäft.</span></h1>
+      <p>Ich digitalisiere Ihre Abläufe von der Anfrage bis zur Rechnung, mit KI, die in Ihre bestehenden Systeme passt. Für Handwerk und Mittelstand.</p>
+      <div class="actions"><a class="btn light" href="mailto:hallo@kudryavtsev.dev?subject=Erstgespr%C3%A4ch">Erstgespräch buchen</a><span>Kostenlos, 30 Minuten, unverbindlich</span></div>
+    </div>
+    <div class="stage">
+      <div class="stage-foot">
+        <p id="magicText" aria-live="polite">Ihr Büro, Montagmorgen.</p>
+        <button class="btn small ghost" id="magic" type="button">Hokuspokus</button>
+      </div>
+    </div>
+  </div></div>
+</section>
 
-<div class="text-background" aria-hidden="true">
-  <div class="text-item" style="top:5%;left:8%">BE</div>
-  <div class="text-item" style="top:5%;left:15%">PRESENT</div>
-  <div class="text-item" style="top:5%;left:28%">LISTEN</div>
-  <div class="text-item" style="top:5%;left:42%">DEEPLY</div>
-  <div class="text-item" style="top:5%;left:55%">OBSERVE</div>
-  <div class="text-item" style="top:5%;left:75%">&amp;</div>
-  <div class="text-item" style="top:5%;left:85%">FEEL</div>
-  <div class="text-item" style="top:10%;left:12%">MAKE</div>
-  <div class="text-item" style="top:10%;left:45%">BETTER</div>
-  <div class="text-item" style="top:10%;right:20%">DECISIONS</div>
-  <div class="text-item" style="top:15%;left:8%">THE</div>
-  <div class="text-item" style="top:15%;left:30%">CREATIVE</div>
-  <div class="text-item" style="top:15%;left:55%">PROCESS</div>
-  <div class="text-item" style="top:15%;right:20%">IS</div>
-  <div class="text-item" style="top:15%;right:5%">MYSTERIOUS</div>
-  <div class="text-item" style="top:25%;left:5%">S</div>
-  <div class="text-item" style="top:25%;left:10%">I</div>
-  <div class="text-item" style="top:25%;left:15%">M</div>
-  <div class="text-item" style="top:25%;left:20%">P</div>
-  <div class="text-item" style="top:25%;left:25%">L</div>
-  <div class="text-item" style="top:25%;left:30%">I</div>
-  <div class="text-item" style="top:25%;left:35%">C</div>
-  <div class="text-item" style="top:25%;left:40%">I</div>
-  <div class="text-item" style="top:25%;left:45%">T</div>
-  <div class="text-item" style="top:25%;left:50%">Y</div>
-  <div class="text-item" style="top:25%;right:5%">IS THE KEY</div>
-  <div class="text-item" style="top:35%;left:25%">FIND YOUR VOICE</div>
-  <div class="text-item" style="top:35%;left:65%">TRUST INTUITION</div>
-  <div class="text-item" style="top:50%;left:5%">EMBRACE SILENCE</div>
-  <div class="text-item" style="top:50%;right:5%">QUESTION EVERYTHING</div>
-  <div class="text-item" style="top:75%;left:20%">TRUTH</div>
-  <div class="text-item" style="top:75%;right:20%">WISDOM</div>
-  <div class="text-item" style="top:80%;left:10%">FOCUS</div>
-  <div class="text-item" style="top:80%;left:35%">ATTENTION</div>
-  <div class="text-item" style="top:80%;left:65%">AWARENESS</div>
-  <div class="text-item" style="top:80%;right:10%">PRESENCE</div>
-  <div class="text-item" style="top:85%;left:25%">SIMPLIFY</div>
-  <div class="text-item" style="top:85%;right:25%">REFINE</div>
-</div>
-<!-- 
-<div class="main-content">
-  <div class="sliced-container">
-    <div class="text-row" data-row-id="focus" tabindex="0">
-      <div class="text-content">FOCUS</div>
-      <p class="cap">Fewer metrics, the right ones. A dashboard should answer one question well.</p>
-      <div class="interactive-area"></div>
+<section class="band white" id="analyse">
+  <div class="wrap cols">
+    <div>
+      <h2>Erst verstehen: die Analyse</h2>
+      <p class="lead">Ich schaue mir vor Ort an, wie bei Ihnen gearbeitet wird, und finde heraus, wo die Zeit bleibt.</p>
     </div>
-    <div class="text-row" data-row-id="presence" tabindex="0">
-      <div class="text-content">PRESENCE</div>
-      <p class="cap">Sit with the people who use the data. The best requirements come from listening.</p>
-      <div class="interactive-area"></div>
-    </div>
-    <div class="text-row" data-row-id="feel" tabindex="0">
-      <div class="text-content">FEEL</div>
-      <p class="cap">Numbers need judgment. I question every forecast before I trust it.</p>
-      <div class="interactive-area"></div>
+    <div>
+      <ul class="rows">
+        <li>Aufnahme Ihrer Abläufe und Zeitfresser</li>
+        <li>Vergleich von Standardsoftware, Anbietern und Eigenentwicklung</li>
+        <li>KI-Fahrplan mit Reihenfolge, Aufwand und Nutzen</li>
+      </ul>
+      <p><strong>Sie erhalten einen unabhängigen Fahrplan. Ob und mit wem Sie umsetzen, entscheiden Sie.</strong></p>
     </div>
   </div>
-</div>
--->
-<div class="type" id="kinetic-type" aria-hidden="true">
-  <div class="type-line odd">andrey kudryavtsev</div>
-  <div class="type-line even">Senior Data Scientist</div>
-  <div class="type-line odd">andrey creative kudryavtsev</div>
-  <div class="type-line even">andrey Data Scientist kudryavtsev</div>
-  <div class="type-line odd">andrey creative kudryavtsev</div>
-  <div class="type-line even">andrey kudryavtsev</div>
-</div>
-</div>
+</section>
 
-<main>
-  <section>
-    <div class="stats">
-      <div class="stat"><b>300+</b><span>active users on the regional Snowflake/dbt/Power BI platform</span></div>
-      <div class="stat"><b>24h → real-time</b><span>data latency after the Snowflake pipeline redesign</span></div>
-      <div class="stat"><b>500+</b><span>stakeholders moved from SAC to Power BI</span></div>
-      <div class="stat"><b>40+ h</b><span>manual Excel work saved per month with a Keras model</span></div>
+<section class="band" id="umsetzung">
+  <div class="wrap">
+    <div class="cols end">
+      <h2>Dann machen: die Umsetzung</h2>
+      <p class="lead">Ein eigener Auftrag, auch ohne Analyse möglich. Was kommt Ihnen bekannt vor?</p>
     </div>
-  </section>
-
-  <section id="experience">
-    <h2>Experience at Siemens AG, Erlangen</h2>
-    <div class="job">
-      <h3>Sr. Data Scientist, BU Electrification &amp; Automation</h3>
-      <p class="when">11/2025 – today</p>
-      <ul>
-        <li>Steer the regional Snowflake/dbt/Power BI roadmap for SAP data.</li>
-        <li>Lead the regional AI strategy and align teams on data standards.</li>
-        <li>Define data governance and architecture policies to de-risk analytics scale.</li>
-        <li>Facilitate 33A processes: +20% productivity across teams.</li>
-      </ul>
-    </div>
-    <div class="job">
-      <h3>Data Developer, Financial Reporting &amp; Planning</h3>
-      <p class="when">05/2024 – 11/2025</p>
-      <ul>
-        <li>Orchestrated dbt/Snowflake solutions: 20% lower data latency.</li>
-        <li>Consulted on AI solutions: 14% faster forecast delivery.</li>
-        <li>Built data products and Power BI reports: 50% faster insights.</li>
-        <li>Led the proof of concept for an AI model for financial forecasting.</li>
-      </ul>
-    </div>
-    <div class="job">
-      <h3>Data Analyst, Finance IT</h3>
-      <p class="when">07/2023 – 05/2024</p>
-      <ul>
-        <li>Led the SAC-to-Power BI migration and cut license costs.</li>
-        <li>Set the Power BI reporting strategy with a focus on data quality.</li>
-        <li>Moved legacy Excel setups to SQL databases: 50% less manual work.</li>
-      </ul>
-    </div>
-    <div class="job">
-      <h3>IT Solution Expert, Finance IT</h3>
-      <p class="when">09/2020 – 07/2023</p>
-      <ul>
-        <li>Designed data loading processes for faster reporting.</li>
-        <li>Delivered Snowflake data marts and expanded ML training data.</li>
-        <li>Developed a Keras budget forecast model: +16% accuracy.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>Education</h2>
-    <div class="two">
-      <div>
-        <h3>M.Sc. Data Analytics &amp; Management</h3>
-        <p class="when">Frankfurt School of Finance &amp; Management, 10/2024 – 07/2026, part-time alongside work. Grade so far: 1.5</p>
+    <div class="switch nodes">
+      <div class="picks" role="tablist" aria-label="Leistungen" aria-orientation="vertical">
+        <button role="tab" id="s1" aria-controls="s1p" aria-selected="true"><span>Das Angebot schreiben Sie nach Feierabend.</span><small>KI-Agenten</small></button>
+        <button role="tab" id="s2" aria-controls="s2p" aria-selected="false"><span>Ihre Daten liegen in fünf Programmen.</span><small>Dashboards</small></button>
+        <button role="tab" id="s3" aria-controls="s3p" aria-selected="false"><span>Die Rechnung geht raus, wenn endlich Zeit ist.</span><small>Digitale Abläufe</small></button>
       </div>
-      <div>
-        <h3>B.Sc. Information Business Technologies</h3>
-        <p class="when">Dual study with Siemens, 03/2021 – 02/2024, with IHK degree in software development. Final grade: 1.6</p>
+      <div class="panes">
+      <div class="pane" role="tabpanel" id="s1p" aria-labelledby="s1">
+        <h3>KI-Agenten</h3>
+        <p>Der Assistent schreibt Angebote, beantwortet Anfragen und liest Dokumente. Raus geht nur, was Sie freigeben.</p>
+    <div class="agent">
+      <p class="bubble">Familie M. braucht drei Fenster, 1,20 auf 1,40, mit Rollläden. Mach mal ein Angebot.</p>
+      <div class="offer">
+        <h4>Angebot, Entwurf</h4>
+        <table>
+          <tr><td>3 Fenster, 1,20 × 1,40 m</td><td>1.920 €</td></tr>
+          <tr><td>3 Rollläden, passend</td><td>1.170 €</td></tr>
+          <tr><td>Montage</td><td>780 €</td></tr>
+          <tr class="sum"><td>Summe netto</td><td>3.870 €</td></tr>
+        </table>
+        <div class="offer-foot"><button class="btn small" id="approve" type="button" aria-pressed="false">Freigeben</button><span class="demo">Beispielpreise</span></div>
+        <span class="stamp" aria-hidden="true">Freigegeben</span>
       </div>
     </div>
-  </section>
-
-  <section>
-    <h2>Skills</h2>
-    <div class="tags">
-      <span>Python</span><span>Pandas</span><span>SQL</span><span>Snowflake</span><span>dbt</span><span>Power BI</span><span>ETL</span><span>Machine Learning</span><span>TensorFlow / Keras</span><span>DevOps</span><span>CI/CD</span><span>Data Mesh</span><span>Data Governance</span>
+      </div>
+      <div class="pane" role="tabpanel" id="s2p" aria-labelledby="s2">
+        <h3>Dashboards</h3>
+        <p>Umsatz, Kosten und offene Rechnungen auf einen Blick, direkt aus Programmen wie sevDesk.</p>
+    <div class="cockpit">
+      <div class="tabs" role="tablist" aria-label="Beispiel-Dashboard">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Überblick</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Umsatz</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Kosten</button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Liquidität</button>
+      </div>
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
+        <h4>Verdienen wir Geld?</h4>
+        <dl class="bars">
+          <div><dt>Umsatz</dt><dd>412.000 €</dd><i style="--v:100%"></i></div>
+          <div><dt>Kosten</dt><dd>331.000 €</dd><i style="--v:80.3%"></i></div>
+          <div class="hit"><dt>Gewinn</dt><dd>81.000 €</dd><i style="--v:19.7%"></i></div>
+        </dl>
+      </div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0">
+        <h4>Woher kommt der Umsatz?</h4>
+        <dl class="bars">
+          <div class="hit"><dt>Bestandskunden</dt><dd>268.000 €</dd><i style="--v:65%"></i></div>
+          <div><dt>Neukunden</dt><dd>144.000 €</dd><i style="--v:35%"></i></div>
+        </dl>
+      </div>
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0">
+        <h4>Wohin fließt das Geld?</h4>
+        <dl class="bars">
+          <div class="hit"><dt>Material</dt><dd>148.000 €</dd><i style="--v:44.7%"></i></div>
+          <div><dt>Personal</dt><dd>121.000 €</dd><i style="--v:36.6%"></i></div>
+          <div><dt>Sonstiges</dt><dd>35.000 €</dd><i style="--v:10.6%"></i></div>
+          <div><dt>Fahrzeuge</dt><dd>27.000 €</dd><i style="--v:8.2%"></i></div>
+        </dl>
+      </div>
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0">
+        <h4>Wann kommt Geld rein?</h4>
+        <dl class="bars">
+          <div><dt>Offen, noch nicht fällig</dt><dd>38.000 €</dd><i style="--v:74.5%"></i></div>
+          <div><dt>Bis 30 Tage überfällig</dt><dd>9.000 €</dd><i style="--v:17.6%"></i></div>
+          <div class="hit"><dt>Über 30 Tage überfällig</dt><dd>4.000 €</dd><i style="--v:7.8%"></i></div>
+        </dl>
+      </div>
+      <p class="demo">Beispieldaten</p>
     </div>
-    <p class="when" style="margin-top:1.2rem">Languages: Russian and German (native), English (C1), Spanish (B1). Outside work: art, running, hiking, bartending.</p>
-  </section>
+      </div>
+      <div class="pane" role="tabpanel" id="s3p" aria-labelledby="s3">
+        <h3>Digitale Abläufe</h3>
+        <p>Ihr Kunde gibt die Maße selbst ein, und die Daten laufen von der Anfrage bis zur Rechnung durch.</p>
+    <div class="config">
+      <svg viewBox="0 0 640 400" role="img" aria-labelledby="roofTitle"><title id="roofTitle">Zeichnung einer Terrassenüberdachung</title><g id="roof"></g></svg>
+      <div class="sliders">
+        <label>Breite <output id="oB">5,0 m</output><input type="range" id="sB" min="3" max="7" step="0.1" value="5"></label>
+        <label>Tiefe <output id="oT">3,0 m</output><input type="range" id="sT" min="2" max="4.5" step="0.1" value="3"></label>
+      </div>
+      <p class="mail">In Ihrem Postfach: <strong id="roofText">Anfrage Terrassendach, 5,0 × 3,0 m, 15,0 m²</strong></p>
+    </div>
+      </div>
+      </div>
+    </div>
+    <p class="run"><strong>Betrieb und Pflege.</strong> Auf Wunsch läuft alles auf Servern in Deutschland, mit Updates, Überwachung, festem Ansprechpartner und Vertrag zur Auftragsverarbeitung.</p>
+  </div>
+</section>
+
+<section class="band white steps" id="ablauf">
+  <div class="wrap">
+    <h2>So geht es los</h2>
+    <ol><li><h3>Erstgespräch</h3><p>30 Minuten, kostenlos. Sie zeigen mir, wo es hakt. Ich sage ehrlich, ob ich helfen kann.</p></li><li><h3>Analyse vor Ort</h3><p>Ich begleite Ihre Abläufe und spreche mit denen, die damit arbeiten.</p></li><li><h3>Fahrplan</h3><p>Sie sehen, was sich lohnt, was es kostet und womit Sie anfangen sollten.</p></li><li><h3>Auf Wunsch: Umsetzung</h3><p>Als eigener Auftrag, mit Festpreis. Danach betreibe ich die Lösung gern weiter.</p></li></ol>
+  </div>
+</section>
+
+<section class="band" id="beispiel">
+  <div class="wrap cols">
+    <div>
+      <h2>Aus der Praxis</h2>
+      <p class="lead">Immobilienunternehmen aus Oberschwaben: Aus einer Anfrage wird automatisch ein Angebot.</p>
+      <dl class="ba">
+        <div><dt>Vorher</dt><dd>Von Hand in Word, mit Preisen aus verschiedenen Unterlagen.</dd></div>
+        <div><dt>Nachher</dt><dd>Eine Nachricht im Chat. Der Prototyp schreibt den Entwurf, der Inhaber gibt frei.</dd></div>
+      </dl>
+    </div>
+    <div id="warum">
+      <h2>Warum mit mir?</h2>
+    <table>
+      <thead><tr><th scope="col">Statt</th><th scope="col">Bei mir</th></tr></thead>
+      <tbody>
+        <tr><td>neuer Branchensoftware, für die Sie alles umstellen</td><td>Ich baue auf dem auf, was schon da ist.</td></tr>
+        <tr><td>Strategieberatung, die beim Konzept aufhört</td><td>Auf Wunsch setze ich es auch um.</td></tr>
+        <tr><td>Webagentur, die beim Kontaktformular aufhört</td><td>Die Lösung reicht bis zur Rechnung.</td></tr>
+        <tr><td>wechselnder Ansprechpartner</td><td>Sie sprechen mit dem, der es baut.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="ueber-mich">
+  <div class="wrap about">
+    <div class="photo nodes"><img src="assets/img/andrey.webp" width="960" height="1200" alt="Porträt von Andrey Kudryavtsev" loading="lazy"><canvas id="ascii" aria-hidden="true"></canvas><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg></div>
+    <div class="me-text">
+      <h2>Sieht aus wie Zauberei, ist aber Handwerk.</h2>
+      <p class="lead">Ich bin Andrey. Bei Siemens baue ich als Senior Data Scientist Datenplattformen, mit denen über 300 Menschen arbeiten. Das Gleiche mache ich für Betriebe, in denen der Chef abends noch Angebote schreibt.</p>
+      <p><a href="https://www.linkedin.com/in/andrey-a-kudryavtsev/" target="_blank" rel="noopener">Werdegang auf LinkedIn</a></p>
+    </div>
+    <div id="faq">
+      <h2>Häufige Fragen</h2>
+      <details name="faq"><summary>Muss ich meine Software wechseln?</summary><p>In der Regel nicht. Ich baue auf dem auf, was schon da ist, zum Beispiel Lexware oder sevDesk. Wenn ein Wechsel doch sinnvoll ist, sage ich Ihnen warum.</p></details><details name="faq"><summary>Was kostet das?</summary><p>Das Erstgespräch kostet nichts. Danach bekommen Sie einen Festpreis, bevor Sie sich entscheiden.</p></details><details name="faq"><summary>Wie lange dauert ein Projekt?</summary><p>Das hängt vom Ablauf ab, den wir angehen. Nach dem Erstgespräch nenne ich Ihnen einen konkreten Zeitplan. Sinnvoll ist, mit einem einzigen Ablauf anzufangen.</p></details><details name="faq"><summary>Was passiert mit meinen Daten?</summary><p>Ihre Lösung läuft auf Servern in Deutschland, und wir schließen einen Vertrag zur Auftragsverarbeitung. Welche Daten eine KI überhaupt sehen darf, legen wir vorher gemeinsam fest.</p></details><details name="faq"><summary>Gibt es Fördermittel?</summary><p>Für Beratung gibt es öffentliche Programme. Zusagen kann ich Ihnen keine Förderung, darüber entscheidet immer die Förderstelle. Sprechen Sie mich im Erstgespräch darauf an, bevor Sie etwas unterschreiben.</p></details>
+    <!-- Erscheint erst mit BAFA_REGISTERED = true in assets/main.js -->
+    <template id="bafa"><details name="faq"><summary>Gibt es einen Zuschuss vom BAFA?</summary><p>Die Analyse kann über das BAFA-Programm „Förderung unternehmerischen Know-hows“ bezuschusst werden. Ob und in welcher Höhe, entscheidet das BAFA. Wichtig: Antrag vor Vertragsschluss stellen.</p></details></template>
+    </div>
+  </div>
+</section>
+
+<section class="ask" id="kontakt">
+  <div class="wrap big"><div class="cols nodes">
+    <div class="ask-copy">
+    <h2>Was kostet Sie abends die meiste Zeit?</h2>
+    <div class="actions"><a class="btn light" href="mailto:hallo@kudryavtsev.dev?subject=Erstgespr%C3%A4ch">Erstgespräch buchen</a><span>oder an <a href="mailto:hallo@kudryavtsev.dev">hallo@kudryavtsev.dev</a></span></div>
+    </div>
+    <div class="hat"><svg id="hat" viewBox="0 0 320 300" aria-hidden="true"><path class="tw" style="--d:0ms" transform="translate(135 18) scale(2.6)" d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/><path class="tw o" style="--d:150ms" transform="translate(70 62) scale(1.5)" d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/><path class="tw o" style="--d:300ms" transform="translate(208 84) scale(1.7)" d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/><path class="tw" style="--d:450ms" transform="translate(98 118) scale(1)" d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/><path class="tw" style="--d:600ms" transform="translate(168 120) scale(1.1)" d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M86 188l15 88c30 14 88 14 118 0l15-88"/><path d="M89 206c36 18 106 18 142 0M93 230c34 17 100 17 134 0"/><ellipse cx="160" cy="168" rx="128" ry="24"/></g><path d="M244 30l56 92" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M244 30l9 15" stroke="#ff653f" stroke-width="7" stroke-linecap="round"/></svg></div>
+  </div></div>
+</section>
 </main>
 
-<footer>Andrey Kudryavtsev · <a href="mailto:hallo@kudryavtsev.dev">hallo@kudryavtsev.dev</a></footer>
+<footer>
+  <div class="wrap">
+    <span>Andrey Kudryavtsev</span>
+    <a href="mailto:hallo@kudryavtsev.dev">hallo@kudryavtsev.dev</a>
+    <a href="https://www.linkedin.com/in/andrey-a-kudryavtsev/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+  </div>
+</footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.globe.min.js"></script>
-<script>
-try{
-  VANTA.GLOBE({
-    el:"#globe",mouseControls:true,touchControls:true,gyroControls:false,
-    minHeight:200.00,minWidth:200.00,scale:1.00,scaleMobile:1.00,
-    color:0xa28e,color2:0x2fd4bd,size:1.10,backgroundColor:0x0a1018
-  });
-}catch(e){console.error("Vanta failed",e)}
-
-(function(){
-  var box=document.getElementById("manifesto"),rows=box.querySelectorAll(".text-row");
-  function set(row){
-    rows.forEach(function(r){r.classList.toggle("on",r===row)});
-    if(row){box.setAttribute("data-active",row.dataset.rowId)}else{box.removeAttribute("data-active")}
-  }
-  rows.forEach(function(r){
-    r.addEventListener("pointerenter",function(){set(r)});
-    r.addEventListener("click",function(){set(r)});
-    r.addEventListener("focus",function(){set(r)});
-  });
-  box.addEventListener("pointerleave",function(){set(null)});
-
-  var lines=document.querySelectorAll("#kinetic-type .type-line");
-  lines.forEach(function(l){l.textContent=(l.textContent+" ").repeat(6)});
-  if(window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  function move(){
-    var top=document.getElementById("kinetic-type").getBoundingClientRect().top;
-    var s=(window.innerHeight-top)*0.35;
-    lines.forEach(function(l){
-      l.style.transform="translateX("+(l.classList.contains("odd")?-s:s)+"px)";
-    });
-  }
-  window.addEventListener("scroll",move,{passive:true});
-  move();
-})();
-</script>
+<script src="assets/main.js"></script>
 </body>
 </html>
