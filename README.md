@@ -6,7 +6,7 @@ Reines HTML/CSS/JS ohne Build. GitHub-Repo `ayk-404/website`.
 |---|---|
 | `index.html` | alle Texte der Startseite |
 | `assets/style.css` | Gestaltung, Farben oben unter `:root` |
-| `assets/main.js` | Sternchen und Hero-Animation (Abschnitt 0 bis 1b), Reiter, Beispiel-Dashboard, Konfigurator, Schalter `BAFA_REGISTERED` |
+| `assets/main.js` | Reiter, Beispiel-Dashboard, Konfigurator, Schalter `BAFA_REGISTERED` |
 | `assets/fonts/` | Schriften (lokal, DSGVO) |
 | `impressum.html`, `datenschutz.html` | Entwürfe, `TODO` vor Livegang (auch in `index.html`) füllen |
 
@@ -23,3 +23,4 @@ Lokal ansehen: `python3 -m http.server 8080`, dann http://localhost:8080
 - 10.12.2026: Sandeffekte, Sand-Gold als Akzent, ruhigeres Blau, Foto, Handy-Feinschliff; vorher in `~/workspace/_archive/website-blaupause-2026-12-10/`
 - 10.12.2026: Sand raus, Zauberthema mit Ziffern und Sternchen, Palette 16115E/3730AA/FF653F/FFC85C; Sandfassung in `~/workspace/_archive/website-sand-2026-12-10/`
 - 10.12.2026: Feinschliff nach Vorbild Dryft (Rahmen, Schreibmaschine, Protokoll, Zeichen-Porträt); vorher in `~/workspace/_archive/website-zauber-2026-12-10/`
+- 10.12.2026: Überarbeitung „Werkstatt, nicht Zirkus“ (Papier/Anthrazit/Orange, Foto im Hero, Über mich und FAQ getrennt, Region, Vorher/Nachher); vorheriger Stand als Commit in Git
