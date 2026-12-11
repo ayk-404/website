@@ -36,6 +36,10 @@ li{margin:.25rem 0}
 .tags{display:flex;flex-wrap:wrap;gap:.5rem}
 .tags span{border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem;font-size:.92rem}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.impact{max-width:920px;margin:0 auto 3rem;padding:0 5vw}
+.cta{text-align:center}
+.cta p{color:var(--mute);max-width:46ch;margin:0 auto 1.5rem}
+.cta .links{justify-content:center}
 footer{text-align:center;color:var(--mute);padding:1rem 5vw 3rem;font-size:.9rem}
 .manifesto{position:relative;overflow:hidden;isolation:isolate;background:#06090f;border-block:1px solid var(--line);padding:6rem 0 1rem;margin-bottom:3rem}
 .manifesto .background-frame,.manifesto .background-image,.manifesto .bottom-gradient,.manifesto .text-background{position:absolute;inset:0;pointer-events:none}
@@ -78,6 +82,18 @@ footer{text-align:center;color:var(--mute);padding:1rem 5vw 3rem;font-size:.9rem
     <a class="btn" href="#experience">Experience</a>
   </div>
 </header>
+
+<div class="impact">
+  <section aria-labelledby="impact">
+    <h2 id="impact">Impact in numbers</h2>
+    <div class="stats">
+      <div class="stat"><b>300+</b><span>active users on the regional Snowflake/dbt/Power BI platform</span></div>
+      <div class="stat"><b>24h → real-time</b><span>data latency after the Snowflake pipeline redesign</span></div>
+      <div class="stat"><b>500+</b><span>stakeholders moved from SAC to Power BI</span></div>
+      <div class="stat"><b>40+ h</b><span>manual Excel work saved per month with a Keras model</span></div>
+    </div>
+  </section>
+</div>
 
 <div class="manifesto" id="manifesto" aria-label="How I work">
 <div class="background-frame"></div>
@@ -127,7 +143,6 @@ footer{text-align:center;color:var(--mute);padding:1rem 5vw 3rem;font-size:.9rem
   <div class="text-item" style="top:85%;left:25%">SIMPLIFY</div>
   <div class="text-item" style="top:85%;right:25%">REFINE</div>
 </div>
-<!-- 
 <div class="main-content">
   <div class="sliced-container">
     <div class="text-row" data-row-id="focus" tabindex="0">
@@ -147,26 +162,14 @@ footer{text-align:center;color:var(--mute);padding:1rem 5vw 3rem;font-size:.9rem
     </div>
   </div>
 </div>
--->
 <div class="type" id="kinetic-type" aria-hidden="true">
   <div class="type-line odd">andrey kudryavtsev</div>
   <div class="type-line even">Senior Data Scientist</div>
   <div class="type-line odd">andrey creative kudryavtsev</div>
-  <div class="type-line even">andrey Data Scientist kudryavtsev</div>
-  <div class="type-line odd">andrey creative kudryavtsev</div>
-  <div class="type-line even">andrey kudryavtsev</div>
 </div>
 </div>
 
 <main>
-  <section>
-    <div class="stats">
-      <div class="stat"><b>300+</b><span>active users on the regional Snowflake/dbt/Power BI platform</span></div>
-      <div class="stat"><b>24h → real-time</b><span>data latency after the Snowflake pipeline redesign</span></div>
-      <div class="stat"><b>500+</b><span>stakeholders moved from SAC to Power BI</span></div>
-      <div class="stat"><b>40+ h</b><span>manual Excel work saved per month with a Keras model</span></div>
-    </div>
-  </section>
 
   <section id="experience">
     <h2>Experience at Siemens AG, Erlangen</h2>
@@ -230,6 +233,14 @@ footer{text-align:center;color:var(--mute);padding:1rem 5vw 3rem;font-size:.9rem
       <span>Python</span><span>Pandas</span><span>SQL</span><span>Snowflake</span><span>dbt</span><span>Power BI</span><span>ETL</span><span>Machine Learning</span><span>TensorFlow / Keras</span><span>DevOps</span><span>CI/CD</span><span>Data Mesh</span><span>Data Governance</span>
     </div>
     <p class="when" style="margin-top:1.2rem">Languages: Russian and German (native), English (C1), Spanish (B1). Outside work: art, running, hiking, bartending.</p>
+  </section>
+  <section class="cta">
+    <h2>Let's talk data</h2>
+    <p>Need a data platform, a forecast you can trust, or a second opinion on your AI roadmap? I'm happy to hear about it.</p>
+    <div class="links">
+      <a class="btn main" href="mailto:andrey@kudryavtsev.dev">Get in touch</a>
+      <a class="btn" href="https://www.linkedin.com/in/andrey-a-kudryavtsev/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
   </section>
 </main>
 
