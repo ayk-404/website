@@ -6,9 +6,9 @@ Reines HTML/CSS/JS ohne Build. GitHub-Repo `ayk-404/website`.
 |---|---|
 | `index.html` | alle Texte der Startseite |
 | `assets/style.css` | Gestaltung, Farben oben unter `:root` |
-| `assets/main.js` | Reiter, Beispiel-Dashboard, Konfigurator, Schalter `BAFA_REGISTERED` |
+| `assets/main.js` | Hero-Animation, Reiter, Beispiel-Dashboard, Konfigurator, Schalter `BAFA_REGISTERED` |
 | `assets/fonts/` | Schriften (lokal, DSGVO) |
-| `impressum.html`, `datenschutz.html` | Entwürfe, `TODO` vor Livegang (auch in `index.html`) füllen |
+| `impressum.html`, `datenschutz.html` | Rechtstexte; offen: Fastmail-Grundlage prüfen (HTML-Kommentar in `datenschutz.html`) |
 
 Lokal ansehen: `python3 -m http.server 8080`, dann http://localhost:8080
 
@@ -24,3 +24,9 @@ Lokal ansehen: `python3 -m http.server 8080`, dann http://localhost:8080
 - 10.12.2026: Sand raus, Zauberthema mit Ziffern und Sternchen, Palette 16115E/3730AA/FF653F/FFC85C; Sandfassung in `~/workspace/_archive/website-sand-2026-12-10/`
 - 10.12.2026: Feinschliff nach Vorbild Dryft (Rahmen, Schreibmaschine, Protokoll, Zeichen-Porträt); vorher in `~/workspace/_archive/website-zauber-2026-12-10/`
 - 10.12.2026: Überarbeitung „Werkstatt, nicht Zirkus“ (Papier/Anthrazit/Orange, Foto im Hero, Über mich und FAQ getrennt, Region, Vorher/Nachher); vorheriger Stand als Commit in Git
+- 10.12.2026: Zurück zum blauen Zauber-Design (Stand Commit `073a780`); Werkstatt-Fassung bleibt als Commit `cfd4d54`
+- 10.12.2026: Blaues Design nach Dieter Rams aufgeräumt (ein Raster, vier Größen, ein Effekt); vorher Commit `073a780`
+- 10.12.2026: Apple-Anmutung in Blau und Weiß (Scroll-Szene im Einstieg, Kacheln, Schrift SF/Inter); Rams-Fassung in `~/workspace/_archive/website-rams-blau-2026-12-10/`
+- 10.12.2026: Einstiegs-Animation ruht nach 5 s und im Leerlauf (Akku, WCAG 2.2.2)
+- 10.12.2026: Zurück zur Blaupause (Blau/Weiß mit Gitter), mit Foto; Apple-Fassung in `~/workspace/_archive/website-apple-2026-12-10/`
+- 11.12.2026: Impressum und Datenschutz ausgefüllt, Redesign auf main gemergt und live; alte Rechtstexte in `~/workspace/_archive/website-legal-2026-12-11/`
